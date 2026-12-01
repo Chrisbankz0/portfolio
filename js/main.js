@@ -1,4 +1,4 @@
-/* Main page: intro, departures board, logbook, gauges, animations, contact form. */
+/* Main page: intro, departures board, logbook, baggage carousel, animations, contact form. */
 (function () {
   'use strict';
   var S = window.SITE;
@@ -47,27 +47,6 @@
       '<span class="leg-title">' + P.esc(l.title) + '</span>' +
       '<span class="leg-note">' + P.esc(l.note) + '</span></div>';
     legsEl.appendChild(li);
-  });
-
-  // Gauges
-  var ARC = 273;
-  var gaugesEl = document.getElementById('gauges');
-  var gauges = S.skills.map(function (g) {
-    var d = document.createElement('div');
-    d.className = 'gauge';
-    d.innerHTML =
-      '<svg width="160" height="160" viewBox="0 0 160 160" role="img" aria-label="' + P.esc(g.name) + ': ' + g.pct + ' percent">' +
-      '<circle class="ring" cx="80" cy="80" r="70" fill="none" stroke-width="2"/>' +
-      '<circle class="track" cx="80" cy="80" r="58" fill="none" stroke-width="10" stroke-dasharray="273 365" transform="rotate(135 80 80)"/>' +
-      '<circle class="arc" cx="80" cy="80" r="58" fill="none" stroke-width="10" stroke-linecap="round" transform="rotate(135 80 80)"/>' +
-      '<g class="needle"><path d="M80 80 L80 34" stroke-width="3" stroke-linecap="round"/></g>' +
-      '<circle class="hub" cx="80" cy="80" r="7"/>' +
-      '<text class="pct" x="80" y="132" text-anchor="middle">' + g.pct + '%</text>' +
-      '</svg>' +
-      '<div class="gauge-name">' + P.esc(g.name) + '</div>' +
-      '<div class="gauge-tools">' + P.esc(g.tools) + '</div>';
-    gaugesEl.appendChild(d);
-    return { el: d, pct: g.pct };
   });
 
   // Baggage carousel: one real list plus a hidden copy so the loop is seamless
@@ -144,21 +123,6 @@
   }
   P.whenVisible(document.getElementById('board'), flipBoard, null, 0.25);
 
-  // Gauges
-  function setGauges(on) {
-    gauges.forEach(function (g, i) {
-      var arc = g.el.querySelector('.arc');
-      var needle = g.el.querySelector('.needle');
-      var delay = on ? (i * 0.15).toFixed(2) + 's' : '0s';
-      arc.style.transitionDelay = delay;
-      needle.style.transitionDelay = delay;
-      arc.style.strokeDasharray = on ? Math.round(ARC * g.pct / 100) + ' 365' : '0 365';
-      needle.style.transform = 'rotate(' + (on ? Math.round(-135 + 270 * g.pct / 100) : -135) + 'deg)';
-    });
-  }
-  if (P.reduceMotion) setGauges(true);
-  else P.whenVisible(gaugesEl, function () { setGauges(true); }, function () { setGauges(false); }, 0.35);
-
   // Cycling cities
   var cityEl = document.getElementById('cityFlaps');
   var cityIdx = 0;
@@ -174,7 +138,7 @@
     { id: 'top', label: 'Takeoff' },
     { id: 'departures', label: 'Departures' },
     { id: 'logbook', label: 'Logbook' },
-    { id: 'instruments', label: 'Instruments' },
+    { id: 'instruments', label: 'Skills' },
     { id: 'contact', label: 'Contact' }
   ]);
 

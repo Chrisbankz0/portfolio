@@ -38,13 +38,6 @@ window.SITE = {
     }
   ],
 
-  skills: [
-    { name: 'Frontend', tools: 'TypeScript · Next.js · React', pct: 85 },
-    { name: 'Backend', tools: 'Spring Boot · FastAPI · Laravel', pct: 80 },
-    { name: 'Architecture', tools: 'REST · SOLID · Design patterns', pct: 75 },
-    { name: 'Smart contracts', tools: 'Soroban · Stellar', pct: 60 }
-  ],
-
   // Baggage carousel. kind: fe | be | data | web3 | tools
   stack: [
     { n: 'TypeScript', k: 'fe' }, { n: 'Next.js', k: 'fe' }, { n: 'Spring Boot', k: 'be' }, { n: 'Firebase', k: 'data' },

@@ -386,7 +386,7 @@ a:active .fly svg, button:active .fly svg { animation: takeoff 0.9s cubic-bezier
 .gauge-tools { font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.08em; color: var(--muted); text-align: center; }
 
 /* ---------- Baggage carousel (tools) ---------- */
-.carousel { margin-top: 48px; }
+.carousel { margin-top: 32px; }
 .carousel-head {
   display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; margin-bottom: 12px;
   font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.16em; color: var(--muted);
