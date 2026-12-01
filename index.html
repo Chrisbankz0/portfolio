@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Christopher Umechukwu — Software Engineer</title>
+<meta name="description" content="Christopher Umechukwu is a software engineer in Lagos, Nigeria who builds apps and games. Projects, experience and contact.">
+<meta name="theme-color" content="#EAF3FB">
+<meta property="og:title" content="Christopher Umechukwu — Software Engineer">
+<meta property="og:description" content="Software engineer in Lagos, Nigeria. I build apps and games.">
+<meta property="og:type" content="website">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script>
+  (function () {
+    var d = document.documentElement;
+    try { var t = localStorage.getItem('portfolio-theme'); if (t === 'dark' || t === 'light') d.setAttribute('data-theme', t); } catch (e) {}
+    var seen = false; try { seen = !!sessionStorage.getItem('portfolio-intro-seen'); } catch (e) {}
+    var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!seen && !reduce) d.classList.add('intro-lock', 'show-intro');
+  })();
+</script>
+<style>html:not(.show-intro) .intro { display: none; }</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<!-- INTRO: boarding + takeoff (once per visit) -->
+<div class="intro" id="intro" role="status" aria-live="polite" aria-label="Loading portfolio">
+  <svg class="intro-stars" aria-hidden="true"><g fill="#F6EFE3"><circle cx="8%" cy="14%" r="1.4" opacity="0.7"/><circle cx="22%" cy="30%" r="1" opacity="0.5"/><circle cx="35%" cy="9%" r="1.6" opacity="0.8"/><circle cx="48%" cy="22%" r="1" opacity="0.4"/><circle cx="63%" cy="12%" r="1.3" opacity="0.7"/><circle cx="78%" cy="26%" r="1" opacity="0.5"/><circle cx="90%" cy="8%" r="1.5" opacity="0.8"/><circle cx="14%" cy="70%" r="1.1" opacity="0.4"/><circle cx="86%" cy="66%" r="1.2" opacity="0.5"/><circle cx="70%" cy="84%" r="1" opacity="0.4"/><circle cx="28%" cy="88%" r="1.3" opacity="0.5"/><circle cx="94%" cy="40%" r="1" opacity="0.6"/></g></svg>
+  <div class="intro-head">
+    <span class="intro-flight">FLIGHT CU-01 · GATE A1 · LOS</span>
+    <span class="intro-name">Christopher Umechukwu</span>
+  </div>
+  <div class="runway" aria-hidden="true">
+    <div class="runway-strip"></div>
+    <div class="runway-center"></div>
+    <div class="runway-fill" id="runwayFill"></div>
+    <div class="runway-plane" id="runwayPlane">
+      <svg width="40" height="40" viewBox="0 0 24 24"><path d="M12 2c.8 0 1.4.9 1.4 2v5l7.6 4.2v2l-7.6-2.3v4.7l2.3 1.7v1.6L12 20l-3.7 1v-1.6l2.3-1.7v-4.7L3 15.2v-2L10.6 9V4c0-1.1.6-2 1.4-2z"/></svg>
+    </div>
+  </div>
+  <div class="intro-status"><span id="introStatus">NOW BOARDING</span><span id="introPct">0%</span></div>
+  <button type="button" class="intro-skip" id="introSkip">Skip intro</button>
+</div>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Christopher Umechukwu, home">
+      <span class="brand-mark"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c.8 0 1.4.9 1.4 2v5l7.6 4.2v2l-7.6-2.3v4.7l2.3 1.7v1.6L12 20l-3.7 1v-1.6l2.3-1.7v-4.7L3 15.2v-2L10.6 9V4c0-1.1.6-2 1.4-2z"/></svg></span>
+      <span class="brand-name">C. Umechukwu</span>
+    </a>
+    <nav class="nav" aria-label="Primary">
+      <a class="nav-link hide-sm" href="#departures">Departures</a>
+      <a class="nav-link hide-sm" href="#logbook">Logbook</a>
+      <a class="nav-link hide-sm" href="#instruments">Instruments</a>
+      <button type="button" class="flip-switch" role="switch" aria-checked="false" aria-label="Night mode">
+        <span class="lbl lbl-day">DAY</span>
+        <span class="flip-plate" aria-hidden="true">
+          <span class="screw tl"></span><span class="screw br"></span><span class="led"></span>
+          <span class="slot"></span>
+          <span class="lever"><span class="stick"></span><span class="ball"></span></span>
+          <span class="pivot"></span>
+        </span>
+        <span class="lbl lbl-night">NIGHT</span>
+      </button>
+      <a class="btn-pill" href="#contact">Request clearance</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <!-- HERO -->
+  <section id="top" class="wrap hero">
+    <div class="hero-copy">
+      <div class="status-line">
+        <span class="live-dot" aria-hidden="true"></span>
+        <span>Now boarding · Available for work in</span>
+        <span class="flaps sm" id="cityFlaps" role="status" aria-live="polite"></span>
+      </div>
+      <h1 class="h1">Cleared for<br><em>takeoff.</em></h1>
+      <p class="hero-intro">I'm Christopher Umechukwu, a software engineer in Lagos, Nigeria. I build apps and games, from first sketch to something live in people's hands.</p>
+      <div class="btn-row">
+        <a class="btn btn-primary" href="#departures">View departures
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+        <a class="btn btn-ghost" data-site="resume" href="#" download>Download résumé</a>
+      </div>
+    </div>
+
+    <div class="pass" id="pass">
+      <div class="pass-main">
+        <div class="pass-top"><span>BOARDING PASS</span><span>FLT CU-01</span></div>
+        <div class="pass-route">
+          <div><div class="pass-city">IDEA</div><div class="pass-sub">Your brief</div></div>
+          <svg width="56" height="24" viewBox="0 0 56 24" aria-hidden="true"><path d="M2 12h40" stroke="currentColor" stroke-width="1.5" stroke-dasharray="3 4"/><path fill="currentColor" transform="translate(40 2) rotate(90 10 10)" d="M10 1c.6 0 1.1.7 1.1 1.6v4L17 9.9v1.6l-5.9-1.8v3.7l1.8 1.3v1.3L10 15.2 7.1 16v-1.3l1.8-1.3V9.7L3 11.5V9.9l5.9-3.3v-4C8.9 1.7 9.4 1 10 1z"/></svg>
+          <div style="text-align:right"><div class="pass-city">LIVE</div><div class="pass-sub">Shipped product</div></div>
+        </div>
+        <div class="pass-fields">
+          <div><div class="k">PASSENGER</div><div class="v">C. UMECHUKWU</div></div>
+          <div><div class="k">CLASS</div><div class="v">SOFTWARE ENG.</div></div>
+          <div><div class="k">FROM</div><div class="v">LAGOS · LOS</div></div>
+        </div>
+      </div>
+      <div class="pass-stub" aria-hidden="true">
+        <span class="scan"></span>
+        <svg width="36" height="200" viewBox="0 0 36 200"><g><rect x="4" y="6" width="28" height="3"/><rect x="4" y="13" width="28" height="1.5"/><rect x="4" y="18" width="28" height="5"/><rect x="4" y="27" width="28" height="2"/><rect x="4" y="33" width="28" height="1.5"/><rect x="4" y="38" width="28" height="4"/><rect x="4" y="46" width="28" height="1.5"/><rect x="4" y="51" width="28" height="3"/><rect x="4" y="58" width="28" height="6"/><rect x="4" y="68" width="28" height="1.5"/><rect x="4" y="73" width="28" height="2"/><rect x="4" y="79" width="28" height="4"/><rect x="4" y="87" width="28" height="1.5"/><rect x="4" y="92" width="28" height="3"/><rect x="4" y="99" width="28" height="5"/><rect x="4" y="108" width="28" height="1.5"/><rect x="4" y="113" width="28" height="2"/><rect x="4" y="119" width="28" height="4"/><rect x="4" y="127" width="28" height="1.5"/><rect x="4" y="132" width="28" height="6"/><rect x="4" y="142" width="28" height="2"/><rect x="4" y="148" width="28" height="1.5"/><rect x="4" y="153" width="28" height="4"/><rect x="4" y="161" width="28" height="3"/><rect x="4" y="168" width="28" height="1.5"/><rect x="4" y="173" width="28" height="5"/><rect x="4" y="182" width="28" height="2"/><rect x="4" y="188" width="28" height="4"/></g></svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- Flight path -->
+  <div class="wrap route" id="route" aria-hidden="true">
+    <svg viewBox="0 0 1200 140">
+      <path class="dash-anim" d="M20 120 C 300 120, 420 20, 700 30 S 1060 90, 1180 40" fill="none" stroke="var(--dash)" stroke-width="2"/>
+      <path id="routeTrail" d="M20 120 C 300 120, 420 20, 700 30 S 1060 90, 1180 40" pathLength="1000" fill="none" stroke="var(--accent)" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="1000" stroke-dashoffset="1000"/>
+      <circle cx="20" cy="120" r="6" fill="var(--accent)"/>
+      <circle cx="1180" cy="40" r="6" fill="none" stroke="var(--accent)" stroke-width="2"/>
+      <g id="routePlane" transform="translate(20 120)"><path fill="var(--accent)" transform="translate(-14 -14) rotate(90 14 14)" d="M14 1c.9 0 1.6 1 1.6 2.3v5.8l8.9 4.9v2.3l-8.9-2.7v5.5l2.7 2v1.9L14 22l-4.3 1.2v-1.9l2.7-2v-5.5l-8.9 2.7v-2.3l8.9-4.9V3.3C12.4 2 13.1 1 14 1z"/></g>
+      <text x="20" y="100" fill="var(--muted)" font-family="JetBrains Mono, monospace" font-size="12" letter-spacing="2">LAGOS</text>
+      <text x="1092" y="22" fill="var(--muted)" font-family="JetBrains Mono, monospace" font-size="12" letter-spacing="2">NEXT STOP</text>
+    </svg>
+  </div>
+
+  <!-- DEPARTURES -->
+  <section id="departures" class="wrap section">
+    <div class="board-head">
+      <div class="section-head">
+        <span class="eyebrow">01 — Selected work</span>
+        <h2 class="h2">Departures</h2>
+      </div>
+      <p class="lede">Every project is a flight: a brief, a route, a landing. Pick any row for the full story.</p>
+    </div>
+    <div class="board" id="board">
+      <div class="board-inner">
+        <div class="board-cols" aria-hidden="true"><span>YEAR</span><span>FLIGHT</span><span>DESTINATION</span><span>CREW ROLE</span><span>STATUS</span></div>
+        <div id="boardRows"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LOGBOOK -->
+  <section id="logbook" class="wrap section">
+    <div class="logbook">
+      <div class="logbook-about">
+        <span class="eyebrow">02 — About the pilot</span>
+        <h2 class="h2">Flight logbook</h2>
+        <p>I'm Christopher, a software engineer in Lagos who builds apps and games: products people open because they want to, not because they have to. I care about the details that make software feel good to use, like smooth interactions, fast load times and interfaces that just make sense. Whether it's a puzzle game or a web app, I take ideas from first sketch to something live in people's hands.</p>
+        <div class="stats">
+          <div class="stat-card"><div class="k">HOURS LOGGED</div><div class="v" id="statYears"></div></div>
+          <div class="stat-card"><div class="k">FLIGHTS LANDED</div><div class="v" id="statShipped"></div></div>
+        </div>
+      </div>
+      <ol class="legs" id="legs"></ol>
+    </div>
+  </section>
+
+  <!-- INSTRUMENTS -->
+  <section id="instruments" class="wrap section">
+    <div class="section-head">
+      <span class="eyebrow">03 — Skills</span>
+      <h2 class="h2">Instrument panel</h2>
+    </div>
+    <div class="gauges" id="gauges"></div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="wrap section" style="padding-bottom: 96px">
+    <div class="contact-card">
+      <div class="contact-copy">
+        <span class="eyebrow">04 — Tower frequency</span>
+        <h2 class="h2">Request<br>clearance.</h2>
+        <p>Have a project ready for departure, or a role on your team? Send the flight plan and I'll get back to you.</p>
+        <div class="contact-links">
+          <a data-site="email-link" href="#"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><span data-site="email"></span></a>
+          <a data-site="linkedin" href="#" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10v7M8 7v.01M12 17v-4a2 2 0 0 1 4 0v4M12 10v7"/></svg>LinkedIn ↗</a>
+          <a data-site="github" href="#" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-4 1.5-4-2-6-2.5M15 21v-3.5a3 3 0 0 0-.8-2.3c2.7-.3 5.5-1.3 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.3 4.3 0 0 0-.1-3.2s-1-.3-3.4 1.3a11.6 11.6 0 0 0-6 0C6.5 2.5 5.5 2.8 5.5 2.8a4.3 4.3 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.2c0 4.7 2.8 5.7 5.5 6a3 3 0 0 0-.8 2.3V21"/></svg>GitHub ↗</a>
+          <a data-site="resume" href="#" download><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>Résumé (PDF)</a>
+        </div>
+      </div>
+      <form class="contact-form" id="contactForm" novalidate>
+        <div class="field-row">
+          <label class="field">CALLSIGN (NAME)
+            <input type="text" name="name" autocomplete="name" required>
+          </label>
+          <label class="field">FREQUENCY (EMAIL)
+            <input type="email" name="email" autocomplete="email" required>
+          </label>
+        </div>
+        <label class="field">FLIGHT PLAN (MESSAGE)
+          <textarea name="message" rows="5" required></textarea>
+        </label>
+        <label class="hp" aria-hidden="true">Leave empty <input type="text" name="_gotcha" tabindex="-1" autocomplete="off"></label>
+        <div class="form-foot">
+          <button type="submit" class="btn btn-primary">Send for takeoff
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg>
+          </button>
+          <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
+        </div>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <span>© <span data-site="year"></span> Christopher Umechukwu · All flights on time</span>
+    <a href="#top">Back to cruising altitude ↑</a>
+  </div>
+</footer>
+
+<nav class="rail" aria-label="Page progress">
+  <div class="rail-track"></div>
+  <div class="rail-fill"></div>
+  <div class="rail-plane" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24"><path d="M12 2c.8 0 1.4.9 1.4 2v5l7.6 4.2v2l-7.6-2.3v4.7l2.3 1.7v1.6L12 20l-3.7 1v-1.6l2.3-1.7v-4.7L3 15.2v-2L10.6 9V4c0-1.1.6-2 1.4-2z"/></svg></div>
+</nav>
+
+<script src="js/data.js"></script>
+<script src="js/common.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

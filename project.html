@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Project — Christopher Umechukwu</title>
+<meta name="description" content="A project by Christopher Umechukwu, software engineer in Lagos, Nigeria.">
+<meta name="theme-color" content="#EAF3FB">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script>
+  (function () {
+    try { var t = localStorage.getItem('portfolio-theme'); if (t === 'dark' || t === 'light') document.documentElement.setAttribute('data-theme', t); } catch (e) {}
+  })();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="Christopher Umechukwu, home">
+      <span class="brand-mark"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c.8 0 1.4.9 1.4 2v5l7.6 4.2v2l-7.6-2.3v4.7l2.3 1.7v1.6L12 20l-3.7 1v-1.6l2.3-1.7v-4.7L3 15.2v-2L10.6 9V4c0-1.1.6-2 1.4-2z"/></svg></span>
+      <span class="brand-name">C. Umechukwu</span>
+    </a>
+    <nav class="nav" aria-label="Primary">
+      <a class="nav-link" href="index.html#departures">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>
+        All departures</a>
+      <button type="button" class="flip-switch" role="switch" aria-checked="false" aria-label="Night mode">
+        <span class="lbl lbl-day">DAY</span>
+        <span class="flip-plate" aria-hidden="true">
+          <span class="screw tl"></span><span class="screw br"></span><span class="led"></span>
+          <span class="slot"></span>
+          <span class="lever"><span class="stick"></span><span class="ball"></span></span>
+          <span class="pivot"></span>
+        </span>
+        <span class="lbl lbl-night">NIGHT</span>
+      </button>
+      <a class="btn-pill" href="index.html#contact">Request clearance</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div id="project"></div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <span>© <span data-site="year"></span> Christopher Umechukwu · All flights on time</span>
+    <a href="index.html">Return to terminal ↩</a>
+  </div>
+</footer>
+
+<nav class="rail" aria-label="Page progress">
+  <div class="rail-track"></div>
+  <div class="rail-fill"></div>
+  <div class="rail-plane" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24"><path d="M12 2c.8 0 1.4.9 1.4 2v5l7.6 4.2v2l-7.6-2.3v4.7l2.3 1.7v1.6L12 20l-3.7 1v-1.6l2.3-1.7v-4.7L3 15.2v-2L10.6 9V4c0-1.1.6-2 1.4-2z"/></svg></div>
+</nav>
+
+<script src="js/data.js"></script>
+<script src="js/common.js"></script>
+<script src="js/project.js"></script>
+</body>
+</html>
