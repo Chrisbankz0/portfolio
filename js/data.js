@@ -16,8 +16,8 @@ window.SITE = {
   legs: [
     {
       when: 'Jul 2026 — Now', where: 'Remote', now: true,
-      title: 'Full Stack Developer Intern · Bleeq',
-      note: 'Building and shipping features for Bleeq’s production web app in TypeScript and Next.js, and fixing bugs reported by users, from reproducing the issue to releasing the fix.'
+      title: 'Technical Product Manager Intern · Bleeq',
+      note: 'Turning user feedback into prioritised work for Bleeq’s TypeScript/Next.js product: triaging reported issues, working with engineers on fixes, and testing and shipping updates to production.'
     },
     {
       when: 'Apr 2026 — Now', where: 'Remote', now: true,
