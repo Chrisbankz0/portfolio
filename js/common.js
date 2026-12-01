@@ -175,7 +175,11 @@
 
   function statusLabel(s) { return s === 'flight' ? 'In flight' : s === 'boarding' ? 'Boarding' : 'Landed'; }
   function statusClass(s) { return s === 'flight' ? 'stat-flight' : s === 'boarding' ? 'stat-boarding' : 'stat-landed'; }
-  function projectUrl(slug) { return 'project.html?p=' + encodeURIComponent(slug); }
+  // Pretty /projects/<slug> URLs on Vercel; query-string fallback for local servers.
+  var isLocal = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname) || location.protocol === 'file:';
+  function projectUrl(slug) {
+    return isLocal ? '/project.html?p=' + encodeURIComponent(slug) : '/projects/' + encodeURIComponent(slug);
+  }
 
   function fillCommon() {
     var S = window.SITE;

@@ -24,7 +24,7 @@
     mount.innerHTML =
       '<section class="wrap not-found"><span class="eyebrow">Error 404 · Lost in the clouds</span>' +
       '<h1 class="h2">This flight isn’t on the board.</h1>' +
-      '<a class="btn btn-primary" href="index.html#departures">Back to departures</a></section>';
+      '<a class="btn btn-primary" href="/#departures">Back to departures</a></section>';
     return;
   }
 
@@ -46,7 +46,7 @@
     shot = '';
   } else if (p.shot.type === 'image') {
     shot = '<figure class="shot"><div class="shot-bar"><i></i><i></i><i></i><span>' + esc(p.shot.url) + '</span></div>' +
-      '<img src="' + esc(p.shot.src) + '" alt="Screenshot of ' + esc(p.name) + '" loading="lazy" width="1440" height="900">' +
+      '<img src="/' + esc(p.shot.src.replace(/^\//, '')) + '" alt="Screenshot of ' + esc(p.name) + '" loading="lazy" width="1440" height="900">' +
       '<figcaption>' + esc(p.shot.caption) + '</figcaption></figure>';
   } else {
     // code is authored in data.js (trusted, pre-escaped markup)
