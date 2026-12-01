@@ -91,16 +91,15 @@ window.SITE = {
       route: ['Cluttered forecasts', 'Weather at a glance'],
       fields: { time: '2026', crew: 'Solo', stack: 'Firebase · WeatherAPI · Geoapify' },
       live: 'https://chris-weather.bleeq.app', repo: '',
-      // Add a screenshot at assets/shots/weather.png and change this to { type: 'image', src: 'assets/shots/weather.png', url: 'chris-weather.bleeq.app', caption: 'Live at chris-weather.bleeq.app' }
-      shot: null,
+      shot: { type: 'image', src: 'assets/shots/weather.png', url: 'chris-weather.bleeq.app', caption: 'Live at chris-weather.bleeq.app, showing the forecast for Lagos' },
       stages: [
         { phase: 'Pre-flight', title: 'The problem', body: 'Weather sites bury the one thing you want under ads and noise, and comparing two cities means juggling tabs.' },
-        { phase: 'Route planning', title: 'The approach', body: 'Two focused views: Weather for a single place and Compare for side-by-side locations, with fast place search and a light/dark theme.' },
-        { phase: 'In flight', title: 'The build', body: 'Weather data comes from WeatherAPI.com and place search from Geoapify (OpenStreetMap). Firebase Authentication handles sign-in and Firestore stores user data.' },
+        { phase: 'Route planning', title: 'The approach', body: 'Show your location the moment the app opens, put the answer to “do I need an umbrella?” up front, and keep a Compare view for checking places side by side.' },
+        { phase: 'In flight', title: 'The build', body: 'Weather data comes from WeatherAPI.com and place search from Geoapify (OpenStreetMap). Firebase Authentication handles sign-in and Firestore stores saved places. The app includes:', list: ['Current conditions with a plain-language tip, like “take an umbrella”', 'A 12-hour forecast and a 3-day forecast with chance of rain', 'Today’s details: feels-like, humidity and wind', '°C/°F switch, light/dark theme, saving places and sharing'] },
         { phase: 'Landing', title: 'The outcome', body: 'Deployed on Firebase App Hosting and live at chris-weather.bleeq.app.' }
       ],
       facts: [
-        { k: 'Views', v: '2', d: 'Weather for one place, Compare for several.' },
+        { k: 'Forecasts', v: '12h + 3d', d: 'Hour-by-hour for today and a three-day outlook.' },
         { k: 'Hosting', v: 'Firebase', d: 'App Hosting, Authentication and Firestore.' },
         { k: 'Data', v: '2 APIs', d: 'WeatherAPI.com forecasts and Geoapify place search.' }
       ]
