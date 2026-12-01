@@ -26,20 +26,22 @@
     root.setAttribute('data-theme', theme);
     var meta = document.querySelector('meta[name="theme-color"]');
     if (meta) meta.setAttribute('content', BG[theme]);
-    document.querySelectorAll('.flip-switch').forEach(function (btn) {
-      btn.setAttribute('aria-checked', theme === 'dark' ? 'true' : 'false');
-      btn.title = theme === 'dark' ? 'Switch to day mode' : 'Switch to night mode';
+    document.querySelectorAll('.theme-toggle').forEach(function (btn) {
+      btn.setAttribute('data-mode', theme);
+      var label = theme === 'dark' ? 'Switch to day mode' : 'Switch to night mode';
+      btn.setAttribute('aria-label', label);
+      btn.title = label;
     });
   }
 
   function initTheme() {
     applyTheme(currentTheme());
-    document.querySelectorAll('.flip-switch').forEach(function (btn) {
+    document.querySelectorAll('.theme-toggle').forEach(function (btn) {
       btn.addEventListener('click', function () {
         var next = currentTheme() === 'dark' ? 'light' : 'dark';
         setItem('localStorage', THEME_KEY, next);
-        // flip the lever right away
-        btn.setAttribute('aria-checked', next === 'dark' ? 'true' : 'false');
+        // spin the icon over right away; the page colours follow with the sweep
+        btn.setAttribute('data-mode', next);
         if (reduceMotion) { applyTheme(next); return; }
         var r = btn.getBoundingClientRect();
         var x = Math.round(r.left + r.width / 2);
@@ -186,7 +188,7 @@
       stars.appendChild(st);
     }
     stars.insertAdjacentHTML('beforeend',
-      '<svg class="moon" viewBox="0 0 56 56"><circle cx="28" cy="28" r="26" fill="#F6EFE3"/>' +
+      '<svg class="sky-moon" viewBox="0 0 56 56"><circle cx="28" cy="28" r="26" fill="#F6EFE3"/>' +
       '<g fill="#D6CCB8"><circle cx="20" cy="22" r="5"/><circle cx="34" cy="34" r="4"/><circle cx="35" cy="17" r="2.5"/><circle cx="18" cy="38" r="2"/></g></svg>');
     sky.appendChild(stars);
 
@@ -283,6 +285,10 @@
     });
   }
 
+  function flyIcon(size) {
+    return '<span class="fly" aria-hidden="true"><svg width="' + size + '" height="' + size + '" viewBox="0 0 24 24"><path fill="currentColor" d="' + PLANE_PATH + '"/></svg></span>';
+  }
+
   function statusLabel(s) { return s === 'flight' ? 'In flight' : s === 'boarding' ? 'Boarding' : 'Landed'; }
   function statusClass(s) { return s === 'flight' ? 'stat-flight' : s === 'boarding' ? 'stat-boarding' : 'stat-landed'; }
   // Pretty /projects/<slug> URLs on Vercel; query-string fallback for local servers.
@@ -310,7 +316,7 @@
     getItem: getItem, setItem: setItem,
     initTheme: initTheme, initRail: initRail, initSky: initSky,
     renderFlaps: renderFlaps, flipTo: flipTo, whenVisible: whenVisible,
-    esc: esc, statusLabel: statusLabel, statusClass: statusClass, projectUrl: projectUrl,
+    esc: esc, flyIcon: flyIcon, statusLabel: statusLabel, statusClass: statusClass, projectUrl: projectUrl,
     fillCommon: fillCommon
   };
 })();

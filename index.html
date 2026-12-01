@@ -34,7 +34,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=4">
+<link rel="stylesheet" href="css/style.css?v=7">
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -68,17 +68,11 @@
       <a class="nav-link hide-sm" href="#departures">Departures</a>
       <a class="nav-link hide-sm" href="#logbook">Logbook</a>
       <a class="nav-link hide-sm" href="#instruments">Instruments</a>
-      <button type="button" class="flip-switch" role="switch" aria-checked="false" aria-label="Night mode">
-        <span class="lbl lbl-day">DAY</span>
-        <span class="flip-plate" aria-hidden="true">
-          <span class="screw tl"></span><span class="screw br"></span><span class="led"></span>
-          <span class="slot"></span>
-          <span class="lever"><span class="stick"></span><span class="ball"></span></span>
-          <span class="pivot"></span>
-        </span>
-        <span class="lbl lbl-night">NIGHT</span>
+      <button type="button" class="theme-toggle" aria-label="Switch to night mode">
+        <svg class="sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        <svg class="moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
       </button>
-      <a class="btn-pill" href="#contact">Request clearance</a>
+      <a class="btn-pill" href="#contact">Request clearance<span class="fly" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2c.8 0 1.4.9 1.4 2v5l7.6 4.2v2l-7.6-2.3v4.7l2.3 1.7v1.6L12 20l-3.7 1v-1.6l2.3-1.7v-4.7L3 15.2v-2L10.6 9V4c0-1.1.6-2 1.4-2z"/></svg></span></a>
     </nav>
   </div>
 </header>
@@ -96,9 +90,9 @@
       <p class="hero-intro">I'm Christopher Umechukwu, a software engineer in Lagos, Nigeria. I build apps and games, from first sketch to something live in people's hands.</p>
       <div class="btn-row">
         <a class="btn btn-primary" href="#departures">View departures
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          <span class="fly" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2c.8 0 1.4.9 1.4 2v5l7.6 4.2v2l-7.6-2.3v4.7l2.3 1.7v1.6L12 20l-3.7 1v-1.6l2.3-1.7v-4.7L3 15.2v-2L10.6 9V4c0-1.1.6-2 1.4-2z"/></svg></span>
         </a>
-        <a class="btn btn-ghost" data-site="resume" href="#" download>Download résumé</a>
+        <a class="btn btn-ghost" data-site="resume" href="#" download>Download résumé<span class="fly" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2c.8 0 1.4.9 1.4 2v5l7.6 4.2v2l-7.6-2.3v4.7l2.3 1.7v1.6L12 20l-3.7 1v-1.6l2.3-1.7v-4.7L3 15.2v-2L10.6 9V4c0-1.1.6-2 1.4-2z"/></svg></span></a>
       </div>
     </div>
 
@@ -208,7 +202,7 @@
         <label class="hp" aria-hidden="true">Leave empty <input type="text" name="_gotcha" tabindex="-1" autocomplete="off"></label>
         <div class="form-foot">
           <button type="submit" class="btn btn-primary">Send for takeoff
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg>
+            <span class="fly" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2c.8 0 1.4.9 1.4 2v5l7.6 4.2v2l-7.6-2.3v4.7l2.3 1.7v1.6L12 20l-3.7 1v-1.6l2.3-1.7v-4.7L3 15.2v-2L10.6 9V4c0-1.1.6-2 1.4-2z"/></svg></span>
           </button>
           <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
         </div>
@@ -230,8 +224,8 @@
   <div class="rail-plane" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24"><path d="M12 2c.8 0 1.4.9 1.4 2v5l7.6 4.2v2l-7.6-2.3v4.7l2.3 1.7v1.6L12 20l-3.7 1v-1.6l2.3-1.7v-4.7L3 15.2v-2L10.6 9V4c0-1.1.6-2 1.4-2z"/></svg></div>
 </nav>
 
-<script src="js/data.js?v=4"></script>
-<script src="js/common.js?v=4"></script>
-<script src="js/main.js?v=4"></script>
+<script src="js/data.js?v=7"></script>
+<script src="js/common.js?v=7"></script>
+<script src="js/main.js?v=7"></script>
 </body>
 </html>

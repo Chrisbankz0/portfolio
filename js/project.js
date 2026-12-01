@@ -25,7 +25,7 @@
     mount.innerHTML =
       '<section class="wrap not-found"><span class="eyebrow">Error 404 · Lost in the clouds</span>' +
       '<h1 class="h2">This flight isn’t on the board.</h1>' +
-      '<a class="btn btn-primary" href="/#departures">Back to departures</a></section>';
+      '<a class="btn btn-primary" href="/#departures">Back to departures ' + P.flyIcon(18) + '</a></section>';
     return;
   }
 
@@ -35,24 +35,18 @@
   var desc = document.querySelector('meta[name="description"]');
   if (desc) desc.setAttribute('content', p.summary);
 
-  var arrow = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>';
-  var codeIcon = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 18 6-6-6-6M8 6l-6 6 6 6"/></svg>';
+  var arrow = P.flyIcon(18);
   var btns = '';
   if (p.live) btns += '<a class="btn btn-primary" href="' + esc(p.live) + '" target="_blank" rel="noopener">Visit live project ' + arrow + '</a>';
-  if (p.repo) btns += '<a class="btn btn-ghost" href="' + esc(p.repo) + '" target="_blank" rel="noopener">' + codeIcon + ' View the code</a>';
-  if (!p.live && !p.repo) btns += '<span class="mono" style="font-size:13px;letter-spacing:.12em;color:var(--muted)">' + (p.status === 'flight' ? 'IN DEVELOPMENT · LINK COMING SOON' : 'PRIVATE REPOSITORY · DEMO ON REQUEST') + '</span>';
+  // Project source code is intentionally never linked or shown.
+  if (!p.live) btns += '<a class="btn btn-ghost" href="/#contact">' + (p.status === 'flight' ? 'Ask about early access' : 'Request a demo') + P.flyIcon(18) + '</a>';
 
   var shot = '';
   if (!p.shot) {
     shot = '';
-  } else if (p.shot.type === 'image') {
+  } else {
     shot = '<figure class="shot"><div class="shot-bar"><i></i><i></i><i></i><span>' + esc(p.shot.url) + '</span></div>' +
       '<img src="/' + esc(p.shot.src.replace(/^\//, '')) + '" alt="Screenshot of ' + esc(p.name) + '" loading="lazy" width="1440" height="900">' +
-      '<figcaption>' + esc(p.shot.caption) + '</figcaption></figure>';
-  } else {
-    // code is authored in data.js (trusted, pre-escaped markup)
-    shot = '<figure class="shot"><div class="shot-bar"><i></i><i></i><i></i><span>' + esc(p.shot.url) + '</span></div>' +
-      '<pre class="shot-code"><code>' + p.shot.code + '</code></pre>' +
       '<figcaption>' + esc(p.shot.caption) + '</figcaption></figure>';
   }
 
@@ -98,7 +92,7 @@
     '</section>' +
     '<section id="next" class="wrap section" style="padding-top:72px;padding-bottom:96px">' +
       '<a class="next-card" href="' + P.projectUrl(next.slug) + '"><div><div class="k">Next departure · ' + esc(next.code) + '</div><div class="v">' + esc(next.name) + '</div></div>' +
-      '<span class="next-arrow"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>' +
+      '<span class="next-arrow">' + P.flyIcon(26) + '</span></a>' +
     '</section>';
 
   var titleFlaps = document.getElementById('titleFlaps');

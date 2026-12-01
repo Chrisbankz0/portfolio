@@ -52,7 +52,7 @@ window.SITE = {
       summary: 'An original 8×8 block puzzle with a twist: after a line clears, blocks fall, and every fall can set off a chain reaction.',
       route: ['Static puzzle', 'Chain reactions'],
       fields: { time: 'In development', crew: 'Solo', stack: 'HTML5 Canvas · JavaScript' },
-      live: '', repo: '',
+      live: '',
       shot: { type: 'image', src: 'assets/shots/gravity-blocks.png', url: 'gravity-blocks · prototype', caption: 'Playable prototype running in the browser' },
       stages: [
         { phase: 'Pre-flight', title: 'The problem', body: 'Most block puzzles go still once a line clears: you place, you clear, and the board just waits. I wanted every clear to have a consequence you could plan for.' },
@@ -72,7 +72,7 @@ window.SITE = {
       summary: 'Rock, paper, scissors grown into a real online game: live matchmaking, friends, tournaments and a global leaderboard.',
       route: ['Playground game', 'Live multiplayer'],
       fields: { time: '2026', crew: 'Solo', stack: 'JavaScript · Firebase · PeerJS · Vercel' },
-      live: 'https://shoot-rps.vercel.app', repo: 'https://github.com/Chrisbankz0/rock-paper-scissors',
+      live: 'https://shoot-rps.vercel.app',
       shot: { type: 'image', src: 'assets/shots/shoot-rps.png', url: 'shoot-rps.vercel.app', caption: 'Live at shoot-rps.vercel.app' },
       stages: [
         { phase: 'Pre-flight', title: 'The problem', body: 'Everyone knows rock, paper, scissors, but online versions are usually one-screen toys against a computer. I wanted it to feel like a real competitive game you’d come back to.' },
@@ -92,7 +92,7 @@ window.SITE = {
       summary: 'A clean weather app: search any place on Earth, check today’s conditions and compare locations side by side.',
       route: ['Cluttered forecasts', 'Weather at a glance'],
       fields: { time: '2026', crew: 'Solo', stack: 'Firebase · WeatherAPI · Geoapify' },
-      live: 'https://chris-weather.bleeq.app', repo: '',
+      live: 'https://chris-weather.bleeq.app',
       shot: { type: 'image', src: 'assets/shots/weather.png', url: 'chris-weather.bleeq.app', caption: 'Live at chris-weather.bleeq.app, showing the forecast for Lagos' },
       stages: [
         { phase: 'Pre-flight', title: 'The problem', body: 'Weather sites bury the one thing you want under ads and noise, and comparing two cities means juggling tabs.' },
@@ -112,14 +112,13 @@ window.SITE = {
       summary: 'Search a product to see what it cost in Nigeria in past years, who was in power at the time, and what one dollar was worth.',
       route: ['Hard-to-find prices', 'Price history in one search'],
       fields: { time: '2026', crew: 'Solo', stack: 'Next.js 15 · TypeScript · Drizzle · Postgres' },
-      live: '', repo: '',
-      shot: { type: 'code', url: 'wetin-e-cost · schema', caption: 'Private repository, so here is a look at the idea in code',
-        code: '<span class="c">// Search a product, travel back in time</span>\n<span class="k">const</span> result = <span class="k">await</span> priceHistory(<span class="s">"bag of rice"</span>);\n\nresult.years.map((y) =&gt; ({\n  year: y.year,            <span class="c">// e.g. 2015</span>\n  price: y.naira,          <span class="c">// what it cost then</span>\n  president: y.leader,     <span class="c">// who was in power</span>\n  usd: {\n    official: y.officialRate,\n    street: y.streetRate,  <span class="c">// the parallel market</span>\n  },\n}));' },
+      live: '',
+      shot: null,
       stages: [
         { phase: 'Pre-flight', title: 'The problem', body: 'Everyone in Nigeria remembers when things were cheaper, but nobody can easily check what a bag of rice or a litre of fuel actually cost years ago.' },
         { phase: 'Route planning', title: 'The approach', body: 'One search box. Type a product and get its price over the years, with context: who was president, and the dollar rate at both the official and the street (parallel market) rate.' },
         { phase: 'In flight', title: 'The build', body: 'Next.js 15 and TypeScript, with Drizzle ORM on Postgres. Local development runs on PGlite, a real Postgres engine inside Node, so contributors don’t need to install a database.' },
-        { phase: 'Landing', title: 'The outcome', body: 'A working full-stack app that turns scattered price memories into a clear timeline. The repository is private.' }
+        { phase: 'Landing', title: 'The outcome', body: 'A working full-stack app that turns scattered price memories into a clear timeline.' }
       ],
       facts: [
         { k: 'Rates shown', v: '2', d: 'Official and street dollar rate, side by side.' },
@@ -133,7 +132,7 @@ window.SITE = {
       summary: 'An online menu for a food spot. Customers build their order on the site and send it straight to the kitchen on WhatsApp.',
       route: ['Orders in DMs', 'Orders in one tap'],
       fields: { time: '2026', crew: 'Solo', stack: 'JavaScript · Vercel · WhatsApp' },
-      live: 'https://frankiespot.vercel.app', repo: 'https://github.com/Chrisbankz0/frankiespot',
+      live: 'https://frankiespot.vercel.app',
       shot: { type: 'image', src: 'assets/shots/frankiespot.png', url: 'frankiespot.vercel.app', caption: 'Live at frankiespot.vercel.app' },
       stages: [
         { phase: 'Pre-flight', title: 'The problem', body: 'Small food businesses take orders through long WhatsApp chats: what’s available, how much, where to deliver. Orders get lost and details get mixed up.' },
@@ -153,9 +152,8 @@ window.SITE = {
       summary: 'A Laravel API that puts Paystack and Flutterwave behind one interface, so an app can switch payment providers without changing its code.',
       route: ['One SDK per provider', 'One API for all'],
       fields: { time: '2026', crew: 'Solo', stack: 'PHP 8 · Laravel 11 · MySQL' },
-      live: '', repo: 'https://github.com/Chrisbankz0/payment-gateway',
-      shot: { type: 'code', url: 'payment-gateway · architecture', caption: 'Layered architecture using the Adapter pattern',
-        code: '<span class="c">// Controllers → PaymentService → PaymentProviderInterface → Adapters</span>\n\n<span class="k">interface</span> PaymentProviderInterface\n{\n    <span class="k">public function</span> initialize(Payment $payment): Checkout;\n    <span class="k">public function</span> verify(<span class="k">string</span> $reference): Status;\n}\n\n<span class="k">final class</span> PaystackAdapter <span class="k">implements</span> PaymentProviderInterface { <span class="c">/* … */</span> }\n<span class="k">final class</span> FlutterwaveAdapter <span class="k">implements</span> PaymentProviderInterface { <span class="c">/* … */</span> }' },
+      live: '',
+      shot: null,
       stages: [
         { phase: 'Pre-flight', title: 'The problem', body: 'Every payment provider has its own SDK, payloads and quirks. Apps that hard-code one provider are stuck with it, and supporting a second one means rewriting payment logic.' },
         { phase: 'Route planning', title: 'The approach', body: 'A clean layered architecture using the Adapter pattern: controllers talk to a PaymentService, which talks to a PaymentProviderInterface. Each provider is just an adapter behind it.' },
