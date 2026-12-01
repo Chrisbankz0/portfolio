@@ -213,34 +213,61 @@
   }
 
   /* ---------- Lagos clock ---------- */
+  // Airports the clock rotates through. tz: IANA zone; abbr: fixed label, or a locale to
+  // ask Intl for the current abbreviation (handles summer/winter time).
+  var AIRPORTS = [
+    { code: 'LOS', city: 'Lagos', tz: 'Africa/Lagos', abbr: 'WAT' },
+    { code: 'JFK', city: 'New York', tz: 'America/New_York', locale: 'en-US' },
+    { code: 'LHR', city: 'London', tz: 'Europe/London', locale: 'en-GB' },
+    { code: 'HND', city: 'Tokyo', tz: 'Asia/Tokyo', abbr: 'JST' },
+    { code: 'CDG', city: 'Paris', tz: 'Europe/Paris', locale: 'en-GB' },
+    { code: 'DXB', city: 'Dubai', tz: 'Asia/Dubai', abbr: 'GST' },
+    { code: 'YYZ', city: 'Toronto', tz: 'America/Toronto', locale: 'en-US' }
+  ];
+
+  function timeIn(ap, now) {
+    var h = '--', m = '--', abbr = ap.abbr || '';
+    try {
+      var parts = new Intl.DateTimeFormat('en-GB', { timeZone: ap.tz, hour: '2-digit', minute: '2-digit', hour12: false }).formatToParts(now);
+      parts.forEach(function (p) { if (p.type === 'hour') h = p.value; if (p.type === 'minute') m = p.value; });
+      if (!abbr && ap.locale) {
+        var tzp = new Intl.DateTimeFormat(ap.locale, { timeZone: ap.tz, timeZoneName: 'short' }).formatToParts(now)
+          .filter(function (p) { return p.type === 'timeZoneName'; })[0];
+        abbr = tzp ? tzp.value : '';
+      }
+    } catch (e) { /* very old browser: leave dashes */ }
+    if (h === '24') h = '00';
+    return { h: h, m: m, abbr: abbr };
+  }
+
   function initClock() {
     var clocks = document.querySelectorAll('.clock');
     if (!clocks.length) return;
-    var fmt;
-    try {
-      fmt = new Intl.DateTimeFormat('en-GB', { timeZone: 'Africa/Lagos', hour: '2-digit', minute: '2-digit', hour12: false });
-    } catch (e) { fmt = null; }
-    function tick() {
-      var now = new Date();
-      var h, m;
-      if (fmt) {
-        var parts = fmt.formatToParts(now);
-        parts.forEach(function (p) { if (p.type === 'hour') h = p.value; if (p.type === 'minute') m = p.value; });
-      } else {
-        // Lagos is UTC+1 all year (no daylight saving)
-        var t = new Date(now.getTime() + 60 * 60 * 1000);
-        h = String(t.getUTCHours()).padStart(2, '0');
-        m = String(t.getUTCMinutes()).padStart(2, '0');
-      }
-      if (h === '24') h = '00';
+    var idx = 0;
+    function render(animate) {
+      var ap = AIRPORTS[idx];
+      var t = timeIn(ap, new Date());
       clocks.forEach(function (c) {
-        c.querySelector('.clock-h').textContent = h;
-        c.querySelector('.clock-m').textContent = m;
-        c.setAttribute('aria-label', 'Local time in Lagos: ' + h + ':' + m + ' West Africa Time');
+        var apply = function () {
+          c.querySelector('.clock-code').textContent = ap.code;
+          c.querySelector('.clock-h').textContent = t.h;
+          c.querySelector('.clock-m').textContent = t.m;
+          c.querySelector('.clock-tz').textContent = t.abbr;
+          c.title = 'Local time in ' + ap.city;
+          c.setAttribute('aria-label', 'Local time in ' + ap.city + ': ' + t.h + ':' + t.m);
+        };
+        if (!animate || reduceMotion) { apply(); return; }
+        c.classList.add('clock-out');
+        setTimeout(function () { apply(); c.classList.remove('clock-out'); c.classList.add('clock-in'); }, 220);
+        setTimeout(function () { c.classList.remove('clock-in'); }, 520);
       });
     }
-    tick();
-    setInterval(tick, 10000);
+    render(false);
+    setInterval(function () {
+      if (document.hidden) { render(false); return; }
+      idx = (idx + 1) % AIRPORTS.length;
+      render(true);
+    }, 10000);
   }
 
   /* ---------- Helpers ---------- */

@@ -168,7 +168,13 @@ a:hover { opacity: 0.85; }
 .clock-h, .clock-m { position: relative; display: inline-block; }
 .clock-sep { animation: blink 1s steps(1, end) infinite; }
 @keyframes blink { 50% { opacity: 0; } }
-.clock-tz { font-size: 10px; letter-spacing: 0.16em; opacity: 0.7; }
+.clock-tz { font-size: 10px; letter-spacing: 0.16em; opacity: 0.7; min-width: 30px; }
+.clock-code { min-width: 30px; }
+.clock > span { transition: transform 0.22s ease, opacity 0.22s ease; }
+.clock.clock-out > span { transform: translateY(-8px); opacity: 0; }
+.clock.clock-in > span { animation: clockIn 0.3s ease; }
+@keyframes clockIn { from { transform: translateY(8px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+.clock { overflow: hidden; }
 @media (prefers-reduced-motion: reduce) { .clock-sep { animation: none; } }
 @media (max-width: 720px) { .clock { display: none; } }
 
