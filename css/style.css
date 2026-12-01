@@ -157,6 +157,21 @@ a:hover { opacity: 0.85; }
 .theme-toggle[data-mode="dark"] .sun { opacity: 0; transform: rotate(180deg) scale(0.3); }
 .theme-toggle:not([data-mode="dark"]) .moon { opacity: 0; transform: rotate(-180deg) scale(0.3); }
 
+/* ---------- Lagos airport clock ---------- */
+.clock {
+  display: inline-flex; align-items: center; gap: 8px; height: 36px; padding: 0 12px; border-radius: 8px;
+  background: var(--flap-bg); color: var(--flap-text); font-family: var(--font-mono); font-size: 13px;
+  font-weight: 700; letter-spacing: 0.12em; white-space: nowrap;
+}
+.clock-code { color: #FF8A66; }
+.clock-time { position: relative; display: inline-flex; font-size: 15px; letter-spacing: 0.06em; }
+.clock-h, .clock-m { position: relative; display: inline-block; }
+.clock-sep { animation: blink 1s steps(1, end) infinite; }
+@keyframes blink { 50% { opacity: 0; } }
+.clock-tz { font-size: 10px; letter-spacing: 0.16em; opacity: 0.7; }
+@media (prefers-reduced-motion: reduce) { .clock-sep { animation: none; } }
+@media (max-width: 720px) { .clock { display: none; } }
+
 /* ---------- Plane that takes off from buttons ---------- */
 .fly { position: relative; display: inline-flex; width: 18px; height: 18px; overflow: hidden; flex: 0 0 auto; }
 .btn-pill .fly { width: 16px; height: 16px; }

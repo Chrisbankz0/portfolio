@@ -212,6 +212,37 @@
     (function loop() { setTimeout(function () { flyby(); loop(); }, 20000 + Math.random() * 10000); })();
   }
 
+  /* ---------- Lagos clock ---------- */
+  function initClock() {
+    var clocks = document.querySelectorAll('.clock');
+    if (!clocks.length) return;
+    var fmt;
+    try {
+      fmt = new Intl.DateTimeFormat('en-GB', { timeZone: 'Africa/Lagos', hour: '2-digit', minute: '2-digit', hour12: false });
+    } catch (e) { fmt = null; }
+    function tick() {
+      var now = new Date();
+      var h, m;
+      if (fmt) {
+        var parts = fmt.formatToParts(now);
+        parts.forEach(function (p) { if (p.type === 'hour') h = p.value; if (p.type === 'minute') m = p.value; });
+      } else {
+        // Lagos is UTC+1 all year (no daylight saving)
+        var t = new Date(now.getTime() + 60 * 60 * 1000);
+        h = String(t.getUTCHours()).padStart(2, '0');
+        m = String(t.getUTCMinutes()).padStart(2, '0');
+      }
+      if (h === '24') h = '00';
+      clocks.forEach(function (c) {
+        c.querySelector('.clock-h').textContent = h;
+        c.querySelector('.clock-m').textContent = m;
+        c.setAttribute('aria-label', 'Local time in Lagos: ' + h + ':' + m + ' West Africa Time');
+      });
+    }
+    tick();
+    setInterval(tick, 10000);
+  }
+
   /* ---------- Helpers ---------- */
   var POOL = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
   function randChar() { return POOL[Math.floor(Math.random() * POOL.length)]; }
@@ -299,6 +330,7 @@
 
   function fillCommon() {
     var S = window.SITE;
+    initClock();
     document.querySelectorAll('[data-site="name"]').forEach(function (el) { el.textContent = S.name; });
     document.querySelectorAll('[data-site="year"]').forEach(function (el) { el.textContent = new Date().getFullYear(); });
     document.querySelectorAll('[data-site="email-link"]').forEach(function (el) { el.href = 'mailto:' + S.email; });
