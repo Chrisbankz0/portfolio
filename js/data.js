@@ -25,9 +25,9 @@ window.SITE = {
       note: 'Soroban smart contracts for Harvest Finance, RemitWise, PetAd and Revora: admin-rotation safety flows and a contributor tiering system.'
     },
     {
-      when: 'Nov 2025 — Now', where: 'Lagos', now: true,
-      title: 'Software Engineering Trainee · Semicolon Africa',
-      note: 'Intensive, project-based programme building full-stack apps in Java/Spring Boot, Python/FastAPI and PHP/Laravel. Implemented all 23 GoF design patterns.'
+      when: 'Nov 2025 — Nov 2026', where: 'Lagos', now: false,
+      title: 'Software Engineering Programme · Semicolon Africa',
+      note: 'Completed a one-year, project-based programme building full-stack apps in Java/Spring Boot, Python/FastAPI and PHP/Laravel. Implemented all 23 GoF design patterns.'
     },
     {
       when: 'Expected 2028', where: 'Online', now: false,
