@@ -70,6 +70,21 @@
     return { el: d, pct: g.pct };
   });
 
+  // Baggage carousel: one real list plus a hidden copy so the loop is seamless
+  var KIND_LABEL = { fe: 'FRONT', be: 'BACK', data: 'DATA', web3: 'WEB3', tools: 'TOOLS' };
+  var track = document.getElementById('beltTrack');
+  function addBags(hidden) {
+    S.stack.forEach(function (t) {
+      var li = document.createElement('li');
+      li.className = 'bag bag-' + t.k;
+      if (hidden) { li.setAttribute('aria-hidden', 'true'); li.classList.add('bag-copy'); }
+      li.innerHTML = '<span class="bag-tag">' + KIND_LABEL[t.k] + '</span><span class="bag-name">' + P.esc(t.n) + '</span>';
+      track.appendChild(li);
+    });
+  }
+  addBags(false);
+  addBags(true);
+
   /* ---------- Animations ---------- */
   var introActive = root.classList.contains('show-intro');
   var pending = {};

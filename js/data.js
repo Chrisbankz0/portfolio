@@ -45,6 +45,15 @@ window.SITE = {
     { name: 'Smart contracts', tools: 'Soroban · Stellar', pct: 60 }
   ],
 
+  // Baggage carousel. kind: fe | be | data | web3 | tools
+  stack: [
+    { n: 'TypeScript', k: 'fe' }, { n: 'Next.js', k: 'fe' }, { n: 'Spring Boot', k: 'be' }, { n: 'Firebase', k: 'data' },
+    { n: 'React', k: 'fe' }, { n: 'Soroban', k: 'web3' }, { n: 'Java', k: 'be' }, { n: 'Postgres', k: 'data' },
+    { n: 'JavaScript', k: 'fe' }, { n: 'FastAPI', k: 'be' }, { n: 'Vercel', k: 'tools' }, { n: 'Laravel', k: 'be' },
+    { n: 'HTML/CSS', k: 'fe' }, { n: 'Python', k: 'be' }, { n: 'Stellar', k: 'web3' }, { n: 'MySQL', k: 'data' },
+    { n: 'PHP', k: 'be' }, { n: 'Git', k: 'tools' }, { n: 'Paystack', k: 'tools' }, { n: 'Claude API', k: 'tools' }
+  ],
+
   projects: [
     {
       slug: 'gravity-blocks', code: 'CU-101', year: '2026', status: 'flight',
