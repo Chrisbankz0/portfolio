@@ -7,6 +7,8 @@ window.SITE = {
   email: 'chrisumechukwu@gmail.com',
   github: 'https://github.com/Chrisbankz0',
   linkedin: 'https://linkedin.com/in/chris-umechukwu',
+  whatsapp: '2347061446572', // international format, no + or spaces
+  whatsappText: 'Hi Christopher, I found your portfolio and would like to talk.',
   resume: 'assets/Christopher-Umechukwu-CV.pdf',
   // Create a form at https://formspree.io and paste its ID here (the part after /f/).
   formspreeId: 'YOUR_FORM_ID',

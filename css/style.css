@@ -184,6 +184,48 @@ a:hover { opacity: 0.85; }
   border-radius: 50%; background: #8A97A8; box-shadow: inset 0 1px 0 rgba(255,255,255,0.4);
 }
 
+/* ---------- Sky background: chart grid, clouds, stars, flybys ---------- */
+:root {
+  --grid-line: rgba(14, 42, 71, 0.07);
+  --grid-mark: rgba(14, 42, 71, 0.14);
+  --cloud: #FFFFFF;
+  --flyby: rgba(14, 42, 71, 0.45);
+  --trail: rgba(255, 255, 255, 0.95);
+}
+:root[data-theme="dark"] {
+  --grid-line: rgba(195, 209, 226, 0.06);
+  --grid-mark: rgba(195, 209, 226, 0.13);
+  --flyby: rgba(238, 243, 250, 0.55);
+  --trail: rgba(195, 209, 226, 0.4);
+}
+.sky { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
+.sky-chart { position: absolute; inset: 0; width: 100%; height: 100%; }
+.sky-chart .gl { stroke: var(--grid-line); }
+.sky-chart .gm { stroke: var(--grid-mark); fill: none; }
+.sky-chart .gt { fill: var(--grid-mark); font-family: var(--font-mono); font-size: 11px; letter-spacing: 2px; }
+.sky-chart .gdot { fill: var(--grid-mark); }
+
+.clouds { position: absolute; inset: 0; transition: opacity 0.8s ease; }
+:root[data-theme="dark"] .clouds { opacity: 0; }
+.cloud { position: absolute; left: 0; fill: var(--cloud); opacity: 0.8; animation: drift linear infinite; will-change: transform; }
+@keyframes drift { from { transform: translateX(-30vw); } to { transform: translateX(130vw); } }
+
+.stars { position: absolute; inset: 0; opacity: 0; transition: opacity 0.8s ease; }
+:root[data-theme="dark"] .stars { opacity: 1; }
+.star { position: absolute; border-radius: 50%; background: #F6EFE3; animation: twinkle 3.2s ease-in-out infinite; }
+@keyframes twinkle { 0%, 100% { opacity: 0.2; } 50% { opacity: 0.85; } }
+.moon { position: absolute; top: 16%; right: 5%; width: 56px; height: 56px; opacity: 0.85; filter: drop-shadow(0 0 18px rgba(246, 239, 227, 0.35)); }
+
+.flyby { position: absolute; left: 0; display: flex; align-items: center; animation: flyby var(--dur, 18s) linear forwards; }
+.flyby .trail { width: 180px; height: 2px; border-radius: 2px; background: linear-gradient(to left, var(--trail), transparent); }
+.flyby svg { transform: rotate(90deg); fill: var(--flyby); }
+@keyframes flyby { from { transform: translate(-240px, 0); } to { transform: translate(calc(100vw + 40px), var(--dy, 0px)); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .cloud, .star { animation: none; }
+  .flyby { display: none; }
+}
+
 /* ---------- Theme sweep ---------- */
 .sweep {
   position: fixed; inset: 0; z-index: 150; pointer-events: none;

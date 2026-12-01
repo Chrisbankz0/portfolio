@@ -108,6 +108,108 @@
     return measure;
   }
 
+  /* ---------- Sky background ---------- */
+  var SVGNS = 'http://www.w3.org/2000/svg';
+  var PLANE_PATH = 'M12 2c.8 0 1.4.9 1.4 2v5l7.6 4.2v2l-7.6-2.3v4.7l2.3 1.7v1.6L12 20l-3.7 1v-1.6l2.3-1.7v-4.7L3 15.2v-2L10.6 9V4c0-1.1.6-2 1.4-2z';
+  var CLOUD_PATH = 'M30 60h110a26 26 0 0 0 0-52 34 34 0 0 0-64-6 28 28 0 0 0-46 22A18 18 0 0 0 30 60z';
+
+  function chartSvg() {
+    // A faint pilot's navigation chart: grid, compass rose, dotted routes between airports.
+    return '' +
+      '<svg class="sky-chart" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">' +
+      '<defs><pattern id="skyGrid" width="120" height="120" patternUnits="userSpaceOnUse">' +
+      '<path class="gl" d="M120 0V120M0 120H120" fill="none" stroke-width="1"/>' +
+      '<path class="gm" d="M116 120h8M120 116v8" stroke-width="1"/></pattern></defs>' +
+      '<rect width="1440" height="900" fill="url(#skyGrid)"/>' +
+      // routes
+      '<path class="gm" d="M240 720 Q 620 380 1080 250" stroke-width="1.2" stroke-dasharray="2 7"/>' +
+      '<path class="gm" d="M240 720 Q 760 760 1250 600" stroke-width="1.2" stroke-dasharray="2 7"/>' +
+      '<path class="gm" d="M240 720 Q 300 360 520 150" stroke-width="1.2" stroke-dasharray="2 7"/>' +
+      '<circle class="gdot" cx="240" cy="720" r="4"/><circle class="gdot" cx="1080" cy="250" r="3"/>' +
+      '<circle class="gdot" cx="1250" cy="600" r="3"/><circle class="gdot" cx="520" cy="150" r="3"/>' +
+      '<text class="gt" x="252" y="740">LOS</text><text class="gt" x="1092" y="246">LHR</text>' +
+      '<text class="gt" x="1262" y="596">DXB</text><text class="gt" x="532" y="146">JFK</text>' +
+      // compass rose
+      '<g transform="translate(1270 790)">' +
+      '<circle class="gm" r="58" stroke-width="1"/><circle class="gm" r="44" stroke-width="1" stroke-dasharray="1 5"/>' +
+      '<path class="gm" d="M0-72V72M-72 0H72" stroke-width="1"/>' +
+      '<path class="gdot" d="M0-50 7-7 50 0 7 7 0 50-7 7-50 0-7-7Z" opacity="0.8"/>' +
+      '<text class="gt" x="-4" y="-78">N</text><text class="gt" x="78" y="4">E</text>' +
+      '<text class="gt" x="-4" y="90">S</text><text class="gt" x="-90" y="4">W</text></g>' +
+      '</svg>';
+  }
+
+  function makeCloud(top, width, dur, delay, opacity) {
+    var s = document.createElementNS(SVGNS, 'svg');
+    s.setAttribute('class', 'cloud');
+    s.setAttribute('viewBox', '0 0 170 64');
+    s.setAttribute('width', width);
+    s.style.top = top + '%';
+    s.style.animationDuration = dur + 's';
+    s.style.animationDelay = (-delay) + 's';
+    if (opacity) s.style.opacity = opacity;
+    var p = document.createElementNS(SVGNS, 'path');
+    p.setAttribute('d', CLOUD_PATH);
+    s.appendChild(p);
+    return s;
+  }
+
+  function initSky() {
+    if (document.querySelector('.sky')) return;
+    var sky = document.createElement('div');
+    sky.className = 'sky';
+    sky.setAttribute('aria-hidden', 'true');
+    sky.innerHTML = chartSvg();
+
+    // Day: drifting clouds (top %, width px, seconds per crossing, start offset, opacity)
+    var clouds = document.createElement('div');
+    clouds.className = 'clouds';
+    [[8, 220, 140, 20, 0.85], [22, 140, 110, 70, 0.7], [38, 260, 170, 120, 0.6],
+     [55, 160, 125, 40, 0.65], [70, 300, 190, 150, 0.55], [84, 180, 150, 95, 0.6]]
+      .forEach(function (c) { clouds.appendChild(makeCloud(c[0], c[1], c[2], c[3], c[4])); });
+    sky.appendChild(clouds);
+
+    // Night: twinkling stars and a moon (fixed seed so the layout is stable)
+    var stars = document.createElement('div');
+    stars.className = 'stars';
+    var seed = 7;
+    function rnd() { seed = (seed * 9301 + 49297) % 233280; return seed / 233280; }
+    for (var i = 0; i < 90; i++) {
+      var st = document.createElement('span');
+      st.className = 'star';
+      var size = rnd() < 0.15 ? 3 : rnd() < 0.5 ? 2 : 1.5;
+      st.style.width = st.style.height = size + 'px';
+      st.style.left = (rnd() * 100).toFixed(2) + '%';
+      st.style.top = (rnd() * 100).toFixed(2) + '%';
+      st.style.animationDelay = (-rnd() * 4).toFixed(2) + 's';
+      st.style.animationDuration = (2.4 + rnd() * 3).toFixed(2) + 's';
+      stars.appendChild(st);
+    }
+    stars.insertAdjacentHTML('beforeend',
+      '<svg class="moon" viewBox="0 0 56 56"><circle cx="28" cy="28" r="26" fill="#F6EFE3"/>' +
+      '<g fill="#D6CCB8"><circle cx="20" cy="22" r="5"/><circle cx="34" cy="34" r="4"/><circle cx="35" cy="17" r="2.5"/><circle cx="18" cy="38" r="2"/></g></svg>');
+    sky.appendChild(stars);
+
+    document.body.insertBefore(sky, document.body.firstChild);
+
+    // Passing planes with contrails, every 20–30 s
+    if (reduceMotion) return;
+    function flyby() {
+      if (document.hidden) return;
+      var f = document.createElement('div');
+      f.className = 'flyby';
+      var dur = 16 + Math.random() * 6;
+      f.style.top = (8 + Math.random() * 55).toFixed(1) + '%';
+      f.style.setProperty('--dur', dur.toFixed(1) + 's');
+      f.style.setProperty('--dy', (-40 + Math.random() * 30).toFixed(0) + 'px');
+      f.innerHTML = '<span class="trail"></span><svg width="18" height="18" viewBox="0 0 24 24"><path d="' + PLANE_PATH + '"/></svg>';
+      sky.appendChild(f);
+      setTimeout(function () { f.remove(); }, dur * 1000 + 200);
+    }
+    setTimeout(flyby, 5000);
+    (function loop() { setTimeout(function () { flyby(); loop(); }, 20000 + Math.random() * 10000); })();
+  }
+
   /* ---------- Helpers ---------- */
   var POOL = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
   function randChar() { return POOL[Math.floor(Math.random() * POOL.length)]; }
@@ -131,6 +233,8 @@
     var step = opts.step || 2;        // frames between tiles
     var frameMs = opts.frameMs || 45;
     var chars = text.toUpperCase().split('');
+    // Cancel any flip still running on this container (timers slow down in background tabs)
+    if (container._flipTimer) { clearInterval(container._flipTimer); container._flipTimer = null; }
     if (container.children.length !== chars.length) renderFlaps(container, text);
     container.setAttribute('aria-label', text);
     var tiles = container.children;
@@ -142,15 +246,21 @@
     var last = start + chars.length * step;
     var timer = setInterval(function () {
       chars.forEach(function (ch, i) {
+        if (!tiles[i]) return;
         if (ch === ' ') { tiles[i].textContent = ' '; return; }
         if (frame >= start + i * step) tiles[i].textContent = ch;
         else if (frame >= start - 4) tiles[i].textContent = randChar();
         else tiles[i].textContent = ' ';
       });
       frame++;
-      if (frame > last) clearInterval(timer);
+      if (frame > last) { clearInterval(timer); container._flipTimer = null; }
     }, frameMs);
-    return function () { clearInterval(timer); chars.forEach(function (ch, i) { tiles[i].textContent = ch === ' ' ? ' ' : ch; }); };
+    container._flipTimer = timer;
+    return function () {
+      clearInterval(timer);
+      if (container._flipTimer === timer) container._flipTimer = null;
+      chars.forEach(function (ch, i) { if (tiles[i]) tiles[i].textContent = ch === ' ' ? ' ' : ch; });
+    };
   }
 
   /* Calls onEnter each time el scrolls into view, onLeave when it fully leaves. */
@@ -189,13 +299,16 @@
     document.querySelectorAll('[data-site="email"]').forEach(function (el) { el.textContent = S.email; });
     document.querySelectorAll('[data-site="github"]').forEach(function (el) { el.href = S.github; });
     document.querySelectorAll('[data-site="linkedin"]').forEach(function (el) { el.href = S.linkedin; });
+    document.querySelectorAll('[data-site="whatsapp"]').forEach(function (el) {
+      el.href = 'https://wa.me/' + S.whatsapp + (S.whatsappText ? '?text=' + encodeURIComponent(S.whatsappText) : '');
+    });
     document.querySelectorAll('[data-site="resume"]').forEach(function (el) { el.href = S.resume; });
   }
 
   window.Portfolio = {
     reduceMotion: reduceMotion,
     getItem: getItem, setItem: setItem,
-    initTheme: initTheme, initRail: initRail,
+    initTheme: initTheme, initRail: initRail, initSky: initSky,
     renderFlaps: renderFlaps, flipTo: flipTo, whenVisible: whenVisible,
     esc: esc, statusLabel: statusLabel, statusClass: statusClass, projectUrl: projectUrl,
     fillCommon: fillCommon

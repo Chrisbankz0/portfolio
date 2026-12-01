@@ -7,6 +7,7 @@
 
   P.fillCommon();
   P.initTheme();
+  P.initSky();
 
   function getSlug() {
     var q = new URLSearchParams(window.location.search).get('p');

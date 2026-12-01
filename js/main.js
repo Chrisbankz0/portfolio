@@ -7,6 +7,7 @@
 
   P.fillCommon();
   P.initTheme();
+  P.initSky();
 
   /* ---------- Build content from data ---------- */
   document.getElementById('statYears').textContent = S.stats.years;
@@ -148,8 +149,8 @@
   var cityIdx = 0;
   P.renderFlaps(cityEl, S.cities[0]);
   setInterval(function () {
+    if (document.hidden) return; // don't pile up flips in a background tab
     cityIdx = (cityIdx + 1) % S.cities.length;
-    P.renderFlaps(cityEl, S.cities[cityIdx]);
     P.flipTo(cityEl, S.cities[cityIdx], { start: 4, step: 2 });
   }, 3200);
 
