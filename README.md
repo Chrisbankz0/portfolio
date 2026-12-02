@@ -1,27 +1,40 @@
 # Christopher Umechukwu — Portfolio
 
-Airplane-themed personal site. Plain HTML, CSS and JavaScript: no build step.
+Airplane-themed personal site, built with **TypeScript** and **Vite**.
+Live at https://christopher-umechukwu.vercel.app
+
+## Project structure
+```
+index.html, project.html   page markup
+src/
+  data.ts                  all site content (bio, projects, logbook, tools, links)
+  types.ts                 types the content is checked against
+  main.ts                  main page: intro, departures board, logbook, carousel, contact form
+  project.ts               project detail page (one template for every project)
+  lib/                     theme, sky, clock, flip-board, scroll rail, shared helpers
+  styles/style.css         all styles
+public/assets/             images, favicon, link preview card and CV
+```
 
 ## Edit content
-Everything (bio, projects, logbook, skills, links) lives in `js/data.js`.
-- Add a project: copy one object in `projects`, give it a new `slug` and `code`.
-- Screenshots go in `assets/shots/` (1440×900 works best). The weather app has none yet:
-  add `assets/shots/weather.png` and set its `shot` field (see the comment in `data.js`).
-- The résumé is `assets/Christopher-Umechukwu-CV.pdf`, built from `../cv-source/cv.html`.
+Everything lives in `src/data.ts`, and TypeScript checks it against `src/types.ts`,
+so a missing or misspelled field shows up as an error before it reaches the site.
+- Add a project: copy one object in `projects` and give it a new `slug` and `code`.
+- Screenshots go in `public/assets/shots/` (1440×900 works best).
 
 ## Contact form (Formspree)
-1. Sign up at https://formspree.io and create a form that sends to your email.
-2. Copy the form ID (the part after `/f/`, e.g. `xyzabcd`).
-3. Paste it into `formspreeId` in `js/data.js`.
+1. Create a form at https://formspree.io.
+2. Paste its ID (the part after `/f/`) into `formspreeId` in `src/data.ts`.
 Until then, the form opens the visitor's email app instead.
 
 ## Run locally
 ```
-python -m http.server 8767 --directory portfolio
+npm install
+npm run dev        # http://localhost:8767
+npm run build      # type-check + production build into dist/
+npm run typecheck  # type-check only
 ```
-Then open http://localhost:8767
 
-## Deploy to Vercel
-Push this folder to a GitHub repo and import it at https://vercel.com/new
-(framework preset: "Other", no build command, output directory: root).
-`vercel.json` enables clean URLs and `/projects/<slug>` links.
+## Deploy
+Pushing to `main` deploys to Vercel automatically (`vercel.json` runs `npm run build`
+and serves `dist/`, with clean URLs and `/projects/<slug>` links).

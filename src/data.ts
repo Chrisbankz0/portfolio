@@ -1,5 +1,7 @@
 /* All site content lives here. Edit this file to update the portfolio. */
-window.SITE = {
+import type { Site } from './types';
+
+export const SITE: Site = {
   name: 'Christopher Umechukwu',
   short: 'Christopher U.',
   role: 'Software Engineer',
@@ -9,7 +11,7 @@ window.SITE = {
   linkedin: 'https://linkedin.com/in/chris-umechukwu',
   whatsapp: '2347061446572', // international format, no + or spaces
   whatsappText: 'Hi Christopher, I found your portfolio and would like to talk.',
-  resume: 'assets/Christopher-Umechukwu-CV.pdf',
+  resume: '/assets/Christopher-Umechukwu-CV.pdf',
   // Create a form at https://formspree.io and paste its ID here (the part after /f/).
   formspreeId: 'YOUR_FORM_ID',
   cities: ['New York', 'London', 'Tokyo', 'Lagos', 'Paris', 'Dubai', 'Toronto', 'Remote'],
@@ -55,7 +57,7 @@ window.SITE = {
       route: ['Static puzzle', 'Chain reactions'],
       fields: { time: 'In development', crew: 'Solo', stack: 'HTML5 Canvas · JavaScript' },
       live: '',
-      shot: { type: 'image', src: 'assets/shots/gravity-blocks.png', url: 'gravity-blocks · prototype', caption: 'Playable prototype running in the browser' },
+      shot: { type: 'image', src: '/assets/shots/gravity-blocks.png', url: 'gravity-blocks · prototype', caption: 'Playable prototype running in the browser' },
       stages: [
         { phase: 'Pre-flight', title: 'The problem', body: 'Most block puzzles go still once a line clears: you place, you clear, and the board just waits. I wanted every clear to have a consequence you could plan for.' },
         { phase: 'Route planning', title: 'The approach', body: 'Add gravity. After each clear the remaining blocks fall, which can complete new lines and trigger chains. I designed two rules to test against each other:', list: ['Clusters: blocks of the same colour stick together and fall as one piece.', 'Classic: every block falls on its own.'] },
@@ -75,7 +77,7 @@ window.SITE = {
       route: ['Playground game', 'Live multiplayer'],
       fields: { time: '2026', crew: 'Solo', stack: 'JavaScript · Firebase · PeerJS · Vercel' },
       live: 'https://shoot-rps.vercel.app',
-      shot: { type: 'image', src: 'assets/shots/shoot-rps.png', url: 'shoot-rps.vercel.app', caption: 'Live at shoot-rps.vercel.app' },
+      shot: { type: 'image', src: '/assets/shots/shoot-rps.png', url: 'shoot-rps.vercel.app', caption: 'Live at shoot-rps.vercel.app' },
       stages: [
         { phase: 'Pre-flight', title: 'The problem', body: 'Everyone knows rock, paper, scissors, but online versions are usually one-screen toys against a computer. I wanted it to feel like a real competitive game you’d come back to.' },
         { phase: 'Route planning', title: 'The approach', body: 'Peer-to-peer matches with PeerJS keep games fast. Firebase Firestore handles everything that has to persist: players, the leaderboard, friends and daily stats.' },
@@ -95,7 +97,7 @@ window.SITE = {
       route: ['Cluttered forecasts', 'Weather at a glance'],
       fields: { time: '2026', crew: 'Solo', stack: 'Firebase · WeatherAPI · Geoapify' },
       live: 'https://chris-weather.bleeq.app',
-      shot: { type: 'image', src: 'assets/shots/weather.png', url: 'chris-weather.bleeq.app', caption: 'Live at chris-weather.bleeq.app, showing the forecast for Lagos' },
+      shot: { type: 'image', src: '/assets/shots/weather.png', url: 'chris-weather.bleeq.app', caption: 'Live at chris-weather.bleeq.app, showing the forecast for Lagos' },
       stages: [
         { phase: 'Pre-flight', title: 'The problem', body: 'Weather sites bury the one thing you want under ads and noise, and comparing two cities means juggling tabs.' },
         { phase: 'Route planning', title: 'The approach', body: 'Show your location the moment the app opens, put the answer to “do I need an umbrella?” up front, and keep a Compare view for checking places side by side.' },
@@ -135,7 +137,7 @@ window.SITE = {
       route: ['Orders in DMs', 'Orders in one tap'],
       fields: { time: '2026', crew: 'Solo', stack: 'JavaScript · Vercel · WhatsApp' },
       live: 'https://frankiespot.vercel.app',
-      shot: { type: 'image', src: 'assets/shots/frankiespot.png', url: 'frankiespot.vercel.app', caption: 'Live at frankiespot.vercel.app' },
+      shot: { type: 'image', src: '/assets/shots/frankiespot.png', url: 'frankiespot.vercel.app', caption: 'Live at frankiespot.vercel.app' },
       stages: [
         { phase: 'Pre-flight', title: 'The problem', body: 'Small food businesses take orders through long WhatsApp chats: what’s available, how much, where to deliver. Orders get lost and details get mixed up.' },
         { phase: 'Route planning', title: 'The approach', body: 'Keep WhatsApp, because that’s where the business already works, but make the order arrive complete and clearly formatted.' },
