@@ -1,7 +1,7 @@
 # Christopher Umechukwu — Portfolio
 
 Airplane-themed personal site, built with **TypeScript** and **Vite**.
-Live at https://christopher-umechukwu.vercel.app
+Live at https://christopher.bleeq.dev
 
 ## Project structure
 ```

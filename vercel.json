@@ -3,6 +3,14 @@
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
   "cleanUrls": true,
+  "redirects": [
+    {
+      "source": "/:path*",
+      "has": [{ "type": "host", "value": "christopher-umechukwu.vercel.app" }],
+      "destination": "https://christopher.bleeq.dev/:path*",
+      "permanent": true
+    }
+  ],
   "rewrites": [
     { "source": "/projects/:slug", "destination": "/project" }
   ],
