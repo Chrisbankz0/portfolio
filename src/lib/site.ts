@@ -6,7 +6,12 @@ import { initSky } from './sky';
 import { initTheme } from './theme';
 
 export function statusLabel(s: ProjectStatus): string {
-  return s === 'flight' ? 'In flight' : s === 'boarding' ? 'Boarding' : 'Landed';
+  return s === 'flight' ? 'In progress' : s === 'boarding' ? 'Next' : 'Shipped';
+}
+
+/** Two-digit project number from its position in the list: 01, 02, … */
+export function projectNumber(index: number): string {
+  return String(index + 1).padStart(2, '0');
 }
 
 export function statusClass(s: ProjectStatus): string {

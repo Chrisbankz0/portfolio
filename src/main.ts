@@ -5,7 +5,7 @@ import type { ProjectStatus, StackKind } from './types';
 import { byId, esc, q, reduceMotion, setItem, whenVisible } from './lib/dom';
 import { flipTo, renderFlaps } from './lib/flaps';
 import { initRail } from './lib/rail';
-import { initPage, projectUrl, statusClass, statusLabel } from './lib/site';
+import { initPage, projectNumber, projectUrl, statusClass, statusLabel } from './lib/site';
 
 initPage();
 const root = document.documentElement;
@@ -30,9 +30,9 @@ interface BoardRow {
   status: string;
 }
 
-const boardItems: BoardItem[] = SITE.projects.map((p) => ({
+const boardItems: BoardItem[] = SITE.projects.map((p, i) => ({
   text: p.board ?? p.name,
-  code: p.code,
+  code: projectNumber(i),
   year: p.year,
   role: p.role,
   status: p.status,
@@ -40,7 +40,7 @@ const boardItems: BoardItem[] = SITE.projects.map((p) => ({
 }));
 boardItems.push({
   text: 'Your project here',
-  code: 'CU-???',
+  code: projectNumber(SITE.projects.length),
   year: '2027',
   role: 'Let’s talk',
   status: 'boarding',
@@ -190,9 +190,9 @@ setInterval(() => {
 
 // Scroll rail
 const measureRail = initRail([
-  { id: 'top', label: 'Takeoff' },
-  { id: 'departures', label: 'Departures' },
-  { id: 'logbook', label: 'Logbook' },
+  { id: 'top', label: 'Top' },
+  { id: 'departures', label: 'Projects' },
+  { id: 'logbook', label: 'Experience' },
   { id: 'instruments', label: 'Skills' },
   { id: 'contact', label: 'Contact' },
 ]);
@@ -276,7 +276,7 @@ form.addEventListener('submit', (e) => {
 
   const btn = q<HTMLButtonElement>(form, 'button[type="submit"]');
   btn.disabled = true;
-  statusMsg.textContent = 'Transmitting…';
+  statusMsg.textContent = 'Sending…';
   fetch(`https://formspree.io/f/${encodeURIComponent(SITE.formspreeId)}`, {
     method: 'POST',
     body: data,
@@ -285,7 +285,7 @@ form.addEventListener('submit', (e) => {
     .then((res) => {
       if (!res.ok) throw new Error(`Formspree responded ${res.status}`);
       form.reset();
-      statusMsg.textContent = 'Message received. Cleared for landing in your inbox.';
+      statusMsg.textContent = 'Thanks! Your message has been sent.';
       statusMsg.classList.add('ok');
     })
     .catch(() => fail(`Something went wrong. Email me directly at ${SITE.email}.`))

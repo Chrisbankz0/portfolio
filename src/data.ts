@@ -14,7 +14,7 @@ export const SITE: Site = {
   resume: '/assets/Christopher-Umechukwu-CV.pdf',
   // Create a form at https://formspree.io and paste its ID here (the part after /f/).
   formspreeId: 'YOUR_FORM_ID',
-  cities: ['New York', 'London', 'Tokyo', 'Lagos', 'Paris', 'Dubai', 'Toronto', 'Remote'],
+  cities: ['Lagos', 'New York', 'London', 'Tokyo', 'Paris', 'Dubai', 'Toronto'],
   stats: { years: '2 yrs', shipped: '5' },
 
   legs: [
@@ -59,10 +59,10 @@ export const SITE: Site = {
       live: '',
       shot: { type: 'image', src: '/assets/shots/gravity-blocks.png', url: 'gravity-blocks · prototype', caption: 'Playable prototype running in the browser' },
       stages: [
-        { phase: 'Pre-flight', title: 'The problem', body: 'Most block puzzles go still once a line clears: you place, you clear, and the board just waits. I wanted every clear to have a consequence you could plan for.' },
-        { phase: 'Route planning', title: 'The approach', body: 'Add gravity. After each clear the remaining blocks fall, which can complete new lines and trigger chains. I designed two rules to test against each other:', list: ['Clusters: blocks of the same colour stick together and fall as one piece.', 'Classic: every block falls on its own.'] },
-        { phase: 'In flight', title: 'The build', body: 'A single-file HTML5 canvas prototype with an Endless mode and 15 levels, each with its own goal: clear lines, build chains, collect gems or gold, or hit a target score.' },
-        { phase: 'Landing', title: 'Next stop: the App Store', body: 'The prototype is playable now. Next come playtesting the two gravity rules, polishing the art and preparing the iOS build for release.' }
+        { phase: 'Problem', title: 'The problem', body: 'Most block puzzles go still once a line clears: you place, you clear, and the board just waits. I wanted every clear to have a consequence you could plan for.' },
+        { phase: 'Approach', title: 'The approach', body: 'Add gravity. After each clear the remaining blocks fall, which can complete new lines and trigger chains. I designed two rules to test against each other:', list: ['Clusters: blocks of the same colour stick together and fall as one piece.', 'Classic: every block falls on its own.'] },
+        { phase: 'Build', title: 'The build', body: 'A single-file HTML5 canvas prototype with an Endless mode and 15 levels, each with its own goal: clear lines, build chains, collect gems or gold, or hit a target score.' },
+        { phase: 'Outcome', title: 'Next step: the App Store', body: 'The prototype is playable now. Next come playtesting the two gravity rules, polishing the art and preparing the iOS build for release.' }
       ],
       facts: [
         { k: 'Levels', v: '15', d: 'Goal-based levels, plus an Endless mode.' },
@@ -79,10 +79,10 @@ export const SITE: Site = {
       live: 'https://shoot-rps.vercel.app',
       shot: { type: 'image', src: '/assets/shots/shoot-rps.png', url: 'shoot-rps.vercel.app', caption: 'Live at shoot-rps.vercel.app' },
       stages: [
-        { phase: 'Pre-flight', title: 'The problem', body: 'Everyone knows rock, paper, scissors, but online versions are usually one-screen toys against a computer. I wanted it to feel like a real competitive game you’d come back to.' },
-        { phase: 'Route planning', title: 'The approach', body: 'Peer-to-peer matches with PeerJS keep games fast. Firebase Firestore handles everything that has to persist: players, the leaderboard, friends and daily stats.' },
-        { phase: 'In flight', title: 'The build', body: 'One HTML file grew into a full game:', list: ['Random matchmaking, friend challenges and mutual friends lists', 'Blitz, Mind Games and Tournament modes, plus daily missions', 'Push notifications through a Vercel serverless function', 'Five languages, and an admin page for reports and bans'] },
-        { phase: 'Landing', title: 'The outcome', body: 'Live on Vercel and GitHub Pages, installable as an app (PWA), and shipped one feature at a time with every push going straight to production.' }
+        { phase: 'Problem', title: 'The problem', body: 'Everyone knows rock, paper, scissors, but online versions are usually one-screen toys against a computer. I wanted it to feel like a real competitive game you’d come back to.' },
+        { phase: 'Approach', title: 'The approach', body: 'Peer-to-peer matches with PeerJS keep games fast. Firebase Firestore handles everything that has to persist: players, the leaderboard, friends and daily stats.' },
+        { phase: 'Build', title: 'The build', body: 'One HTML file grew into a full game:', list: ['Random matchmaking, friend challenges and mutual friends lists', 'Blitz, Mind Games and Tournament modes, plus daily missions', 'Push notifications through a Vercel serverless function', 'Five languages, and an admin page for reports and bans'] },
+        { phase: 'Outcome', title: 'The outcome', body: 'Live on Vercel and GitHub Pages, installable as an app (PWA), and shipped one feature at a time with every push going straight to production.' }
       ],
       facts: [
         { k: 'Languages', v: '5', d: 'The game is translated into five languages.' },
@@ -99,10 +99,10 @@ export const SITE: Site = {
       live: 'https://chris-weather.bleeq.app',
       shot: { type: 'image', src: '/assets/shots/weather.png', url: 'chris-weather.bleeq.app', caption: 'Live at chris-weather.bleeq.app, showing the forecast for Lagos' },
       stages: [
-        { phase: 'Pre-flight', title: 'The problem', body: 'Weather sites bury the one thing you want under ads and noise, and comparing two cities means juggling tabs.' },
-        { phase: 'Route planning', title: 'The approach', body: 'Show your location the moment the app opens, put the answer to “do I need an umbrella?” up front, and keep a Compare view for checking places side by side.' },
-        { phase: 'In flight', title: 'The build', body: 'Weather data comes from WeatherAPI.com and place search from Geoapify (OpenStreetMap). Firebase Authentication handles sign-in and Firestore stores saved places. The app includes:', list: ['Current conditions with a plain-language tip, like “take an umbrella”', 'A 12-hour forecast and a 3-day forecast with chance of rain', 'Today’s details: feels-like, humidity and wind', '°C/°F switch, light/dark theme, saving places and sharing'] },
-        { phase: 'Landing', title: 'The outcome', body: 'Deployed on Firebase App Hosting and live at chris-weather.bleeq.app.' }
+        { phase: 'Problem', title: 'The problem', body: 'Weather sites bury the one thing you want under ads and noise, and comparing two cities means juggling tabs.' },
+        { phase: 'Approach', title: 'The approach', body: 'Show your location the moment the app opens, put the answer to “do I need an umbrella?” up front, and keep a Compare view for checking places side by side.' },
+        { phase: 'Build', title: 'The build', body: 'Weather data comes from WeatherAPI.com and place search from Geoapify (OpenStreetMap). Firebase Authentication handles sign-in and Firestore stores saved places. The app includes:', list: ['Current conditions with a plain-language tip, like “take an umbrella”', 'A 12-hour forecast and a 3-day forecast with chance of rain', 'Today’s details: feels-like, humidity and wind', '°C/°F switch, light/dark theme, saving places and sharing'] },
+        { phase: 'Outcome', title: 'The outcome', body: 'Deployed on Firebase App Hosting and live at chris-weather.bleeq.app.' }
       ],
       facts: [
         { k: 'Forecasts', v: '12h + 3d', d: 'Hour-by-hour for today and a three-day outlook.' },
@@ -119,10 +119,10 @@ export const SITE: Site = {
       live: '',
       shot: null,
       stages: [
-        { phase: 'Pre-flight', title: 'The problem', body: 'Everyone in Nigeria remembers when things were cheaper, but nobody can easily check what a bag of rice or a litre of fuel actually cost years ago.' },
-        { phase: 'Route planning', title: 'The approach', body: 'One search box. Type a product and get its price over the years, with context: who was president, and the dollar rate at both the official and the street (parallel market) rate.' },
-        { phase: 'In flight', title: 'The build', body: 'Next.js 15 and TypeScript, with Drizzle ORM on Postgres. Local development runs on PGlite, a real Postgres engine inside Node, so contributors don’t need to install a database.' },
-        { phase: 'Landing', title: 'The outcome', body: 'A working full-stack app that turns scattered price memories into a clear timeline.' }
+        { phase: 'Problem', title: 'The problem', body: 'Everyone in Nigeria remembers when things were cheaper, but nobody can easily check what a bag of rice or a litre of fuel actually cost years ago.' },
+        { phase: 'Approach', title: 'The approach', body: 'One search box. Type a product and get its price over the years, with context: who was president, and the dollar rate at both the official and the street (parallel market) rate.' },
+        { phase: 'Build', title: 'The build', body: 'Next.js 15 and TypeScript, with Drizzle ORM on Postgres. Local development runs on PGlite, a real Postgres engine inside Node, so contributors don’t need to install a database.' },
+        { phase: 'Outcome', title: 'The outcome', body: 'A working full-stack app that turns scattered price memories into a clear timeline.' }
       ],
       facts: [
         { k: 'Rates shown', v: '2', d: 'Official and street dollar rate, side by side.' },
@@ -139,10 +139,10 @@ export const SITE: Site = {
       live: 'https://frankiespot.vercel.app',
       shot: { type: 'image', src: '/assets/shots/frankiespot.png', url: 'frankiespot.vercel.app', caption: 'Live at frankiespot.vercel.app' },
       stages: [
-        { phase: 'Pre-flight', title: 'The problem', body: 'Small food businesses take orders through long WhatsApp chats: what’s available, how much, where to deliver. Orders get lost and details get mixed up.' },
-        { phase: 'Route planning', title: 'The approach', body: 'Keep WhatsApp, because that’s where the business already works, but make the order arrive complete and clearly formatted.' },
-        { phase: 'In flight', title: 'The build', body: 'A fast menu page with:', list: ['Quantity steppers and a running order panel', 'A free-text box for items not on the menu', 'Checkout for name, phone, address and preferred time', 'One tap to send the order on WhatsApp, with a backup number', '“Notify me when you’re open” for after-hours visitors'] },
-        { phase: 'Landing', title: 'The outcome', body: 'Live on Vercel. Every order now reaches the business as one tidy message.' }
+        { phase: 'Problem', title: 'The problem', body: 'Small food businesses take orders through long WhatsApp chats: what’s available, how much, where to deliver. Orders get lost and details get mixed up.' },
+        { phase: 'Approach', title: 'The approach', body: 'Keep WhatsApp, because that’s where the business already works, but make the order arrive complete and clearly formatted.' },
+        { phase: 'Build', title: 'The build', body: 'A fast menu page with:', list: ['Quantity steppers and a running order panel', 'A free-text box for items not on the menu', 'Checkout for name, phone, address and preferred time', 'One tap to send the order on WhatsApp, with a backup number', '“Notify me when you’re open” for after-hours visitors'] },
+        { phase: 'Outcome', title: 'The outcome', body: 'Live on Vercel. Every order now reaches the business as one tidy message.' }
       ],
       facts: [
         { k: 'Checkout', v: '1 tap', d: 'From order panel to a ready-to-send WhatsApp message.' },
@@ -159,10 +159,10 @@ export const SITE: Site = {
       live: '',
       shot: null,
       stages: [
-        { phase: 'Pre-flight', title: 'The problem', body: 'Every payment provider has its own SDK, payloads and quirks. Apps that hard-code one provider are stuck with it, and supporting a second one means rewriting payment logic.' },
-        { phase: 'Route planning', title: 'The approach', body: 'A clean layered architecture using the Adapter pattern: controllers talk to a PaymentService, which talks to a PaymentProviderInterface. Each provider is just an adapter behind it.' },
-        { phase: 'In flight', title: 'The build', body: 'Laravel 11 on PHP 8 with MySQL. Paystack and Flutterwave adapters implement the same contract, so initialising and verifying a payment looks identical whichever provider is used.' },
-        { phase: 'Landing', title: 'The outcome', body: 'Adding a new provider now means writing one adapter class. Nothing else in the app has to change.' }
+        { phase: 'Problem', title: 'The problem', body: 'Every payment provider has its own SDK, payloads and quirks. Apps that hard-code one provider are stuck with it, and supporting a second one means rewriting payment logic.' },
+        { phase: 'Approach', title: 'The approach', body: 'A clean layered architecture using the Adapter pattern: controllers talk to a PaymentService, which talks to a PaymentProviderInterface. Each provider is just an adapter behind it.' },
+        { phase: 'Build', title: 'The build', body: 'Laravel 11 on PHP 8 with MySQL. Paystack and Flutterwave adapters implement the same contract, so initialising and verifying a payment looks identical whichever provider is used.' },
+        { phase: 'Outcome', title: 'The outcome', body: 'Adding a new provider now means writing one adapter class. Nothing else in the app has to change.' }
       ],
       facts: [
         { k: 'Providers', v: '2', d: 'Paystack and Flutterwave behind one API.' },

@@ -6,7 +6,7 @@ import { byId, esc } from './lib/dom';
 import { flipTo, renderFlaps } from './lib/flaps';
 import { flyIcon } from './lib/icons';
 import { initRail } from './lib/rail';
-import { initPage, projectUrl, statusClass, statusLabel } from './lib/site';
+import { initPage, projectNumber, projectUrl, statusClass, statusLabel } from './lib/site';
 
 initPage();
 
@@ -18,14 +18,14 @@ function getSlug(): string {
 }
 
 function renderNotFound(mount: HTMLElement): void {
-  document.title = 'Flight not found — Christopher Umechukwu';
+  document.title = 'Page not found — Christopher Umechukwu';
   mount.innerHTML =
-    '<section class="wrap not-found"><span class="eyebrow">Error 404 · Lost in the clouds</span>' +
-    '<h1 class="h2">This flight isn’t on the board.</h1>' +
-    `<a class="btn btn-primary" href="/#departures">Back to departures ${flyIcon(18)}</a></section>`;
+    '<section class="wrap not-found"><span class="eyebrow">Error 404 · Page not found</span>' +
+    '<h1 class="h2">This project doesn’t exist.</h1>' +
+    `<a class="btn btn-primary" href="/#departures">See all projects ${flyIcon(18)}</a></section>`;
 }
 
-function renderProject(mount: HTMLElement, p: Project, next: Project): void {
+function renderProject(mount: HTMLElement, p: Project, next: Project, index: number): void {
   document.title = `${p.name} — Christopher Umechukwu`;
   document.querySelector('meta[name="description"]')?.setAttribute('content', p.summary);
 
@@ -59,32 +59,32 @@ function renderProject(mount: HTMLElement, p: Project, next: Project): void {
 
   mount.innerHTML =
     `<section id="flight-top" class="wrap p-hero">` +
-    `<div class="p-meta"><span>Flight ${esc(p.code)}</span><span aria-hidden="true">·</span><span>${esc(p.year)}</span><span aria-hidden="true">·</span>` +
+    `<div class="p-meta"><span>Project ${projectNumber(index)}</span><span aria-hidden="true">·</span><span>${esc(p.year)}</span><span aria-hidden="true">·</span>` +
     `<span class="stat ${statusClass(p.status)}">${esc(statusLabel(p.status))}</span></div>` +
     `<h1 class="p-title"><span class="flaps lg" id="titleFlaps"></span></h1>` +
     `<p class="p-summary">${esc(p.summary)}</p>` +
     `<div class="ticket">` +
-    `<div class="ticket-route"><div><div class="k">ORIGIN</div><div class="v">${esc(origin)}</div></div>` +
+    `<div class="ticket-route"><div><div class="k">THE PROBLEM</div><div class="v">${esc(origin)}</div></div>` +
     `<svg viewBox="0 0 160 40" width="160" height="40" aria-hidden="true"><path class="dash-anim" d="M4 30 Q 80 -6 156 30" fill="none" stroke="var(--dash)" stroke-width="2"/>` +
     `<g transform="translate(80 12)"><path fill="var(--accent)" transform="translate(-11 -11) rotate(90 11 11)" d="M11 1c.7 0 1.2.8 1.2 1.8v4.5l7 3.8v1.8l-7-2.1v4.3l2.1 1.6v1.5L11 17.3l-3.3.9v-1.5l2.1-1.6v-4.3l-7 2.1v-1.8l7-3.8V2.8C9.8 1.8 10.3 1 11 1z"/></g></svg>` +
-    `<div style="text-align:right"><div class="k">DESTINATION</div><div class="v">${esc(destination)}</div></div></div>` +
+    `<div style="text-align:right"><div class="k">THE RESULT</div><div class="v">${esc(destination)}</div></div></div>` +
     `<div class="ticket-fields">` +
-    `<div><div class="k">CREW ROLE</div><div class="v">${esc(p.role)}</div></div>` +
-    `<div><div class="k">FLIGHT TIME</div><div class="v">${esc(p.fields.time)}</div></div>` +
-    `<div><div class="k">CREW</div><div class="v">${esc(p.fields.crew)}</div></div>` +
-    `<div><div class="k">AIRCRAFT</div><div class="v">${esc(p.fields.stack)}</div></div>` +
+    `<div><div class="k">ROLE</div><div class="v">${esc(p.role)}</div></div>` +
+    `<div><div class="k">TIMELINE</div><div class="v">${esc(p.fields.time)}</div></div>` +
+    `<div><div class="k">TEAM</div><div class="v">${esc(p.fields.crew)}</div></div>` +
+    `<div><div class="k">TECH STACK</div><div class="v">${esc(p.fields.stack)}</div></div>` +
     `</div></div>` +
     `<div class="btn-row">${btns}</div>` +
     `</section>` +
     shot +
     `<section id="overview" class="wrap section" style="padding-top:112px">` +
-    `<div class="section-head"><span class="eyebrow">Case study</span><h2 class="h2">Flight plan</h2></div>` +
+    `<div class="section-head"><span class="eyebrow">Case study</span><h2 class="h2">How I built it</h2></div>` +
     `<ol class="stages">${stages}</ol></section>` +
     `<section id="results" class="wrap section" style="padding-top:72px">` +
-    `<div class="section-head"><span class="eyebrow">At a glance</span><h2 class="h2">Flight data</h2></div>` +
+    `<div class="section-head"><span class="eyebrow">At a glance</span><h2 class="h2">Key facts</h2></div>` +
     `<div class="facts">${facts}</div></section>` +
     `<section id="next" class="wrap section" style="padding-top:72px;padding-bottom:96px">` +
-    `<a class="next-card" href="${projectUrl(next.slug)}"><div><div class="k">Next departure · ${esc(next.code)}</div><div class="v">${esc(next.name)}</div></div>` +
+    `<a class="next-card" href="${projectUrl(next.slug)}"><div><div class="k">Next project</div><div class="v">${esc(next.name)}</div></div>` +
     `<span class="next-arrow">${flyIcon(26)}</span></a></section>`;
 
   const titleFlaps = byId('titleFlaps');
@@ -99,10 +99,10 @@ function renderProject(mount: HTMLElement, p: Project, next: Project): void {
   });
 
   initRail([
-    { id: 'flight-top', label: 'Takeoff' },
-    { id: 'overview', label: 'Flight plan' },
-    { id: 'results', label: 'Flight data' },
-    { id: 'next', label: 'Next departure' },
+    { id: 'flight-top', label: 'Top' },
+    { id: 'overview', label: 'How I built it' },
+    { id: 'results', label: 'Key facts' },
+    { id: 'next', label: 'Next project' },
   ]);
 }
 
@@ -113,4 +113,4 @@ const project = SITE.projects[idx];
 const next = SITE.projects[(idx + 1) % SITE.projects.length];
 
 if (idx < 0 || !project || !next) renderNotFound(mount);
-else renderProject(mount, project, next);
+else renderProject(mount, project, next, idx);
