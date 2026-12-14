@@ -15,7 +15,7 @@ export const SITE: Site = {
   // Create a form at https://formspree.io and paste its ID here (the part after /f/).
   formspreeId: 'YOUR_FORM_ID',
   cities: ['Lagos', 'New York', 'London', 'Tokyo', 'Paris', 'Dubai', 'Toronto'],
-  stats: { years: '2 yrs', shipped: '5' },
+  stats: { years: '2 yrs', shipped: '5+' },
 
   legs: [
     {
@@ -40,13 +40,19 @@ export const SITE: Site = {
     }
   ],
 
-  // Baggage carousel. kind: fe | be | data | web3 | tools
+  // Tools carousel. k (suitcase colour): fe | be | data | web3 | tools. logo: a key from src/lib/logos.ts
   stack: [
-    { n: 'TypeScript', k: 'fe' }, { n: 'Next.js', k: 'fe' }, { n: 'Spring Boot', k: 'be' }, { n: 'Firebase', k: 'data' },
-    { n: 'React', k: 'fe' }, { n: 'Soroban', k: 'web3' }, { n: 'Java', k: 'be' }, { n: 'Postgres', k: 'data' },
-    { n: 'JavaScript', k: 'fe' }, { n: 'FastAPI', k: 'be' }, { n: 'Vercel', k: 'tools' }, { n: 'Laravel', k: 'be' },
-    { n: 'HTML/CSS', k: 'fe' }, { n: 'Python', k: 'be' }, { n: 'Stellar', k: 'web3' }, { n: 'MySQL', k: 'data' },
-    { n: 'PHP', k: 'be' }, { n: 'Git', k: 'tools' }, { n: 'Paystack', k: 'tools' }, { n: 'Claude API', k: 'tools' }
+    { n: 'TypeScript', k: 'fe', logo: 'typescript' }, { n: 'Next.js', k: 'fe', logo: 'nextjs' },
+    { n: 'Spring Boot', k: 'be', logo: 'springboot' }, { n: 'Firebase', k: 'data', logo: 'firebase' },
+    { n: 'React', k: 'fe', logo: 'react' }, { n: 'Soroban', k: 'web3', logo: 'stellar' },
+    { n: 'Java', k: 'be', logo: 'java' }, { n: 'PostgreSQL', k: 'data', logo: 'postgres' },
+    { n: 'JavaScript', k: 'fe', logo: 'javascript' }, { n: 'FastAPI', k: 'be', logo: 'fastapi' },
+    { n: 'Vercel', k: 'tools', logo: 'vercel' }, { n: 'Laravel', k: 'be', logo: 'laravel' },
+    { n: 'HTML', k: 'fe', logo: 'html' }, { n: 'CSS', k: 'fe', logo: 'css' },
+    { n: 'Python', k: 'be', logo: 'python' }, { n: 'Stellar', k: 'web3', logo: 'stellar' },
+    { n: 'MySQL', k: 'data', logo: 'mysql' }, { n: 'PHP', k: 'be', logo: 'php' },
+    { n: 'Git', k: 'tools', logo: 'git' }, { n: 'Paystack', k: 'tools' },
+    { n: 'Claude API', k: 'tools', logo: 'claude' }
   ],
 
   projects: [

@@ -1,4 +1,5 @@
 /* Shapes of the site's content. Everything in data.ts is checked against these. */
+import type { LogoKey } from './lib/logos';
 
 export type ProjectStatus = 'flight' | 'landed' | 'boarding';
 export type StackKind = 'fe' | 'be' | 'data' | 'web3' | 'tools';
@@ -13,8 +14,12 @@ export interface Leg {
 }
 
 export interface StackItem {
+  /** Display name. */
   n: string;
+  /** Category, used for the suitcase colour. */
   k: StackKind;
+  /** Brand logo; leave out for a generic icon. */
+  logo?: LogoKey;
 }
 
 export interface Stage {

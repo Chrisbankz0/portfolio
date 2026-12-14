@@ -1,7 +1,8 @@
 /* Main page: intro, departures board, logbook, baggage carousel, animations, contact form. */
 import './styles/style.css';
 import { SITE } from './data';
-import type { ProjectStatus, StackKind } from './types';
+import type { ProjectStatus } from './types';
+import { logoTile } from './lib/logos';
 import { byId, esc, q, reduceMotion, setItem, whenVisible } from './lib/dom';
 import { flipTo, renderFlaps } from './lib/flaps';
 import { initRail } from './lib/rail';
@@ -78,8 +79,7 @@ for (const l of SITE.legs) {
   legsEl.appendChild(li);
 }
 
-// Baggage carousel: one real list plus a hidden copy so the loop is seamless
-const KIND_LABEL: Record<StackKind, string> = { fe: 'FRONT', be: 'BACK', data: 'DATA', web3: 'WEB3', tools: 'TOOLS' };
+// Tools carousel: one real list plus a hidden copy so the loop is seamless
 const track = byId('beltTrack');
 const addBags = (hidden: boolean): void => {
   for (const t of SITE.stack) {
@@ -89,7 +89,7 @@ const addBags = (hidden: boolean): void => {
       li.setAttribute('aria-hidden', 'true');
       li.classList.add('bag-copy');
     }
-    li.innerHTML = `<span class="bag-tag">${KIND_LABEL[t.k]}</span><span class="bag-name">${esc(t.n)}</span>`;
+    li.innerHTML = `${logoTile(t.logo)}<span class="bag-name">${esc(t.n)}</span>`;
     track.appendChild(li);
   }
 };
