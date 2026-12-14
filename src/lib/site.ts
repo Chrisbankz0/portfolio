@@ -31,6 +31,12 @@ function setAll<T extends Element>(selector: string, fn: (el: T) => void): void 
   document.querySelectorAll<T>(selector).forEach(fn);
 }
 
+/** Readable phone number from digits, e.g. 2347061446572 → +234 706 144 6572. */
+function formatPhone(digits: string): string {
+  const m = digits.match(/^(\d{3})(\d{3})(\d{3})(\d{4})$/);
+  return m ? `+${m[1]} ${m[2]} ${m[3]} ${m[4]}` : `+${digits}`;
+}
+
 /** Fill name, year and contact links marked with data-site="…" in the HTML. */
 function fillLinks(): void {
   setAll<HTMLElement>('[data-site="name"]', (el) => (el.textContent = SITE.name));
@@ -43,7 +49,9 @@ function fillLinks(): void {
   setAll<HTMLAnchorElement>('[data-site="whatsapp"]', (el) => {
     const text = SITE.whatsappText ? `?text=${encodeURIComponent(SITE.whatsappText)}` : '';
     el.href = `https://wa.me/${SITE.whatsapp}${text}`;
+    el.setAttribute('aria-label', `WhatsApp ${formatPhone(SITE.whatsapp)}`);
   });
+  setAll<HTMLElement>('[data-site="whatsapp-number"]', (el) => (el.textContent = formatPhone(SITE.whatsapp)));
 }
 
 /** Run once at the top of every page. */
