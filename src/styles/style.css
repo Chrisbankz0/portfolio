@@ -297,14 +297,63 @@ a:active .fly svg, button:active .fly svg { animation: takeoff 0.9s cubic-bezier
 
 /* boarding pass */
 .pass {
-  flex: 1 1 400px; min-width: 0; max-width: 480px; display: flex;
-  background: var(--pass-bg); color: var(--pass-text); border-radius: 20px; overflow: hidden;
-  box-shadow: 0 30px 60px var(--shadow);
+  flex: 1 1 400px; min-width: 0; max-width: 480px; perspective: 1600px;
   /* start below and slightly turned, never sideways: a sideways start pushed the page wider than phones */
   opacity: 0; transform: translateY(48px) rotate(4deg) scale(0.96);
-  transition: transform 1s cubic-bezier(0.2, 0.9, 0.3, 1.15), opacity 0.6s ease, background-color 0.3s, color 0.3s;
+  transition: transform 1s cubic-bezier(0.2, 0.9, 0.3, 1.15), opacity 0.6s ease;
 }
 .pass.is-on { opacity: 1; transform: translate(0, 0) rotate(-2deg); }
+
+/* The card that flips; both faces share one grid cell so it takes the taller face's height. */
+.pass-card {
+  display: grid; transform-style: preserve-3d;
+  transition: transform 0.8s cubic-bezier(0.3, 0.9, 0.3, 1);
+}
+.pass.flipped .pass-card { transform: rotateY(180deg); }
+.pass-face {
+  grid-area: 1 / 1; display: flex; min-width: 0;
+  background: var(--pass-bg); color: var(--pass-text); border-radius: 20px; overflow: hidden;
+  box-shadow: 0 30px 60px var(--shadow);
+  backface-visibility: hidden; -webkit-backface-visibility: hidden;
+  transition: background-color 0.3s, color 0.3s;
+}
+.pass-front { cursor: pointer; }
+.pass-front:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
+.pass-back { transform: rotateY(180deg); cursor: pointer; }
+.pass-back .pass-btn { cursor: pointer; }
+@media (prefers-reduced-motion: reduce) { .pass-card { transition: none; } }
+
+.pass-hint {
+  align-self: flex-start; display: inline-flex; align-items: center; gap: 6px; margin-top: -6px;
+  font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase;
+  color: var(--pass-muted); transition: color 0.2s;
+}
+.pass-front:hover .pass-hint { color: var(--accent); }
+.pass-front:hover .pass-hint svg { animation: spinOnce 0.6s ease; }
+@keyframes spinOnce { to { transform: rotate(360deg); } }
+
+.pass-back-main {
+  flex: 1 1 auto; min-width: 0; padding: 26px 28px; display: flex; flex-direction: column;
+  justify-content: space-between; gap: 16px; border-right: 2px dashed var(--pass-rule);
+}
+.pass-flip-back {
+  display: inline-flex; align-items: center; gap: 6px; padding: 0; border: 0; background: none; cursor: pointer;
+  color: var(--pass-muted); font: inherit; letter-spacing: inherit; min-height: 24px;
+}
+.pass-flip-back:hover { color: var(--accent); }
+.pass-name { font-size: 26px; font-weight: 700; letter-spacing: -0.01em; line-height: 1.15; }
+.pass-role { font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.08em; color: var(--pass-muted); margin-top: 4px; text-transform: uppercase; }
+.pass-facts { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 7px 14px; font-size: 14px; }
+.pass-facts dt { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.1em; color: var(--pass-muted); text-transform: uppercase; padding-top: 2px; }
+.pass-facts dd { margin: 0; font-weight: 600; min-width: 0; }
+.pass-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.pass-btn {
+  display: inline-flex; align-items: center; min-height: 40px; padding: 0 16px; border-radius: 999px;
+  border: 1.5px solid var(--pass-rule); color: var(--pass-text); text-decoration: none; font-weight: 700; font-size: 14px;
+}
+.pass-btn:hover { border-color: var(--accent); opacity: 1; }
+.pass-btn-solid { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.pass-stub-back svg { fill: var(--on-accent); transform: rotate(45deg); }
 .pass-main { flex: 1 1 auto; min-width: 0; padding: 28px; display: flex; flex-direction: column; gap: 22px; border-right: 2px dashed var(--pass-rule); }
 .pass-top { display: flex; justify-content: space-between; font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.14em; color: var(--pass-muted); }
 .pass-route { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
@@ -328,6 +377,10 @@ a:active .fly svg, button:active .fly svg { animation: takeoff 0.9s cubic-bezier
   .pass.is-on { transform: rotate(-1deg); }
   .pass-fields { gap: 8px; }
   .pass-fields .v { font-size: 12px; }
+  .pass-back-main { padding: 20px 18px; gap: 12px; }
+  .pass-name { font-size: 22px; }
+  .pass-facts { font-size: 13px; gap: 6px 10px; }
+  .pass-btn { min-height: 40px; padding: 0 14px; font-size: 13px; }
 }
 
 /* route line */

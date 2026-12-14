@@ -115,6 +115,44 @@ whenVisible(
   0.35,
 );
 
+// Boarding pass back: quick facts, from the site data
+byId('passRole').textContent = SITE.role;
+const facts: [string, string][] = [
+  ['Based', SITE.location],
+  ['Status', 'Open to work'],
+  ['Now', SITE.legs[0]?.title ?? ''],
+  ['Track', `${SITE.stats.years} · ${SITE.stats.shipped} projects shipped`],
+];
+byId('passFacts').innerHTML = facts
+  .filter(([, v]) => v)
+  .map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`)
+  .join('');
+
+// Flip the pass: click or Enter/Space on the front; click anywhere on the back
+// (except its buttons) to turn it over again. A visually hidden button does the same for keyboards.
+// The hidden face is made inert so keyboard users only reach the visible side.
+const passFront = byId('passFront');
+const passBack = byId('passBack');
+const setFlipped = (flipped: boolean): void => {
+  pass.classList.toggle('flipped', flipped);
+  passFront.inert = flipped;
+  passBack.inert = !flipped;
+  passFront.setAttribute('aria-hidden', String(flipped));
+  passBack.setAttribute('aria-hidden', String(!flipped));
+  (flipped ? byId('passFlipBack') : passFront).focus({ preventScroll: true });
+};
+passFront.addEventListener('click', () => setFlipped(true));
+passFront.addEventListener('keydown', (e) => {
+  if (e.key === 'Enter' || e.key === ' ') {
+    e.preventDefault();
+    setFlipped(true);
+  }
+});
+byId('passFlipBack').addEventListener('click', () => setFlipped(false));
+passBack.addEventListener('click', (e) => {
+  if (!(e.target as Element).closest('a, button')) setFlipped(false);
+});
+
 // Route plane
 const trail = byId('routeTrail') as unknown as SVGPathElement;
 const routePlane = byId('routePlane') as unknown as SVGGElement;
